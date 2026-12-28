@@ -205,7 +205,7 @@ main .cuts .btn:is(:hover,[aria-current]){color:var(--ye)}
 </style>
 
 <dialog id="tv" aria-label="Video player"><video id="tvv" controls playsinline></video><div><p id="tvc"></p><button class="btn" id="tvp">Previous</button><button class="btn" id="tvn">Next</button><button class="btn" id="tvx">Close</button></div></dialog>
-<section class="pj" id="motion"><header><a class="tag" href="#contents" aria-label="Motion, back to table of contents">Motion</a><h2 class="fat">In motion</h2><b>Low-poly 3D and promotional video</b><p>A night-time petrol station in low poly, and a promotional film for Apple Watch. The Apple Watch film plays right here, the Shell station on Behance.</p></header><div class="g" data-p="motion"></div></section>
+<section class="pj" id="motion"><header><a class="tag" href="#contents" aria-label="Motion, back to table of contents">Motion</a><h2 class="fat">In motion</h2><b>Low-poly 3D and promotional video</b><p>A night-time petrol station in low poly, and a promotional film for Apple Watch. Tap either one to watch it with sound.</p></header><div class="g" data-p="motion"></div></section>
 <section class="pj" id="proton"><header><a class="tag" href="#contents" aria-label="Editing, back to table of contents">Editing</a><h2 class="fat">Proton</h2><b>Vertical social videos</b><p>Six short films for the All-New Saga, All-New X50 and X90, from clean feature spots to skits. Tap one to watch it with sound.</p></header><ul id="reel">
 <li><div class="loop"><button data-v="proton-saga" aria-label="Play All-New Saga, Intelligence that thrills"><video muted loop playsinline preload="none" poster="img/v-proton-saga.jpg" src="vid/proton-saga-loop.mp4"></video></button><button class="hold" aria-label="Pause the loop"></button></div><h3>All-New Saga</h3><p>Intelligence that thrills</p></li>
 <li><div class="loop"><button data-v="saga-beauty" aria-label="Play All-New Saga, Beauty shots"><video muted loop playsinline preload="none" poster="img/v-saga-beauty.jpg" src="vid/saga-beauty-loop.mp4"></video></button><button class="hold" aria-label="Pause the loop"></button></div><h3>All-New Saga</h3><p>Beauty shots</p></li>
@@ -295,7 +295,7 @@ snickers:[['street','Displayed alongside the B Coffee campaign',12,'1.7']],
 sonic:[['sonic','Four colourways, rendered in Blender',12,'1.79'],['sonic-2','Logo and battery display detail',6,'1.7'],['v-kiosk','Kiosk film',6,'1.7',12,'kiosk'],['story','Animation storyboard, first 10 scenes',12,'2.31']],
 // Chow Kit photos are never cropped: the third value is the share of the row that gives equal heights
 chowkit:[['ck-cafe','Evening at the outdoor café',.5424,'1.3333'],['ck-gavel','Gavel, coffee and kitchen',.2288,'.5625',.5],['ck-tower','KL Tower',.2288,'.5625',.5],['ck-cart','Pushing the cardboard cart',.3333,'1.7778'],['ck-riders','Two riders at the lights',.3333,'1.7778',.5],['ck-mural','Café mural',.3333,'1.7778',.5]],
-motion:[['shell','Low-poly Shell station',6,'1.79',12,'v'],['v-apple-watch','Apple Watch Series 10 promotional video',6,'1.79',12,'apple-watch']]};
+motion:[['v-shell','Low-poly Shell station',6,'1.79',12,'shell'],['v-apple-watch','Apple Watch Series 10 promotional video',6,'1.79',12,'apple-watch']]};
 const all=[],src=f=>`img/${f}.jpg`;
 
 document.querySelectorAll('.g').forEach(g=>g.innerHTML=S[g.dataset.p].map(([f,c,s,a,m,v,at])=>{const im=`<img src="${src(f)}" alt="${c}" loading="lazy">`;let h;
