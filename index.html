@@ -453,18 +453,18 @@ if(R3){
 R3.setPixelRatio(Math.min(devicePixelRatio||1,2));
 const scene=new THREE.Scene(),wall=new THREE.Group(),cam=new THREE.PerspectiveCamera(50,1,.1,80);scene.add(wall);
 const T=Math.PI*2;
-// The wall: six pictures, one per topic, each shown once. image: [name, section, width / height, share of the height shown, where it starts from the bottom]
-const TOP={kelarai:['Kelarai','kelarai',3.19],cup:['B Coffee','bcoffee',1.23],'v-proton-saga':['Proton','proton',.8,.703,.17],'snick-2':['Snickers','snickers',.8,.88,.1],sonic:['SonicBlend','sonic',1.79],shell:['In motion','motion',1.79]},name=TOP;
-// Three staggered columns, left to right: [top edge, pictures from top to bottom]
-const COL=[[3.1,'cup','sonic'],[3.9,'kelarai','v-proton-saga'],[4.3,'shell','snick-2']];
-const R=9,W=4.4,GAP=.3,STEP=(W+GAP)/R,L=new THREE.TextureLoader(),tx={},geo={},ms=[];
-const tex=f=>tx[f]||(tx[f]=L.load(`img/${f}.jpg`,t=>{t.anisotropy=R3.capabilities.getMaxAnisotropy();if(TOP[f][3]){t.repeat.y=TOP[f][3];t.offset.y=TOP[f][4]}ms.forEach(m=>{if(m.userData.f==f){m.material.map=t;m.material.color.setScalar(1);m.material.needsUpdate=true}})}));
-const shape=h=>geo[h]||(geo[h]=(()=>{const g=new THREE.PlaneGeometry(W,h,14,1),p=g.attributes.position;for(let i=0;i<p.count;i++){const t=p.getX(i)/R;p.setXYZ(i,R*Math.sin(t),p.getY(i),-R*Math.cos(t))}return g})());
-COL.forEach(([y,...fs],c)=>fs.forEach(f=>{const h=+(W/TOP[f][2]).toFixed(3),a=(1-c)*STEP,m=new THREE.Mesh(shape(h),new THREE.MeshBasicMaterial({color:0x5a35dd}));
-  m.rotation.y=a;m.position.y=y-h/2;m.userData={f,a,h,y:y-h/2,d:0};wall.add(m);ms.push(m);y-=h+GAP}));
+// The wall follows the table of contents: one picture per project, nothing cropped. image: [name, section, width / height]
+const TOP={'v-kel-logo':['Kelarai','kelarai',16/9],cup:['B Coffee','bcoffee',900/733],'sn-1-s':['Snickers','snickers',.707],'ck-skyline':['Chow Kit','chowkit',4/3],sonic:['SonicBlend','sonic',1184/662],shell:['In motion','motion',16/9],'v-proton-saga':['Proton','proton',9/16],'v-prudential':['Prudential','prudential',9/16],'v-kfc':['KFC','kfc',9/16],'v-hausboom':['Hausboom','hausboom',16/9]},name=TOP;
+// Columns from left to right: Design, Design, Motion, then three for Editing. [width, top edge, pictures from top to bottom]
+const COL=[[4.4,3.3,'v-kel-logo','cup'],[3.5,4.2,'sn-1-s','ck-skyline'],[4.4,2.9,'sonic','shell'],[3.1,3.9,'v-proton-saga'],[3.1,3.2,'v-prudential'],[3.1,4.1,'v-kfc','v-hausboom']];
+const R=9,GAP=.3,L=new THREE.TextureLoader(),tx={},geo={},ms=[],span=COL.reduce((n,c)=>n+c[0]+GAP,-GAP);
+const tex=f=>tx[f]||(tx[f]=L.load(`img/${f}.jpg`,t=>{t.anisotropy=R3.capabilities.getMaxAnisotropy();ms.forEach(m=>{if(m.userData.f==f){m.material.map=t;m.material.color.setScalar(1);m.material.needsUpdate=true}})}));
+const shape=(w,h)=>geo[w+','+h]||(geo[w+','+h]=(()=>{const g=new THREE.PlaneGeometry(w,h,14,1),p=g.attributes.position;for(let i=0;i<p.count;i++){const t=p.getX(i)/R;p.setXYZ(i,R*Math.sin(t),p.getY(i),-R*Math.cos(t))}return g})());
+let left=-span/2;COL.forEach(([w,y,...fs])=>{const a=-(left+w/2)/R;left+=w+GAP;fs.forEach(f=>{const h=+(w/TOP[f][2]).toFixed(3),m=new THREE.Mesh(shape(w,h),new THREE.MeshBasicMaterial({color:0x5a35dd}));
+  m.rotation.y=a;m.position.y=y-h/2;m.userData={f,a,w,h,y:y-h/2,d:0};wall.add(m);ms.push(m);y-=h+GAP})});
 ms.forEach(m=>tex(m.userData.f));
 let lim=.26,rot=0,v=0,sel=null,tr=0,back=3,cy=0,down=null,moved=0,seen=true,W0=1,H0=1,mx=0,spin=calm?0:.9;
-const size=()=>{W0=cv.clientWidth;H0=cv.clientHeight;R3.setSize(W0,H0,false);cam.aspect=W0/H0;cam.updateProjectionMatrix();back=W0<H0?4.8:5;lim=W0<H0?STEP:.2};
+const size=()=>{W0=cv.clientWidth;H0=cv.clientHeight;R3.setSize(W0,H0,false);cam.aspect=W0/H0;cam.updateProjectionMatrix();back=W0<H0?4.8:5;lim=W0<H0?1.15:.62};
 addEventListener('resize',size);size();
 const open=m=>{sel=m;hero.classList.toggle('open',!!m);$('cap').hidden=!m;$('off').hidden=!m||m.userData.f!='mine';if(m){tr=-m.userData.a;tr+=Math.round((rot-tr)/T)*T;v=0;const n=name[m.userData.f];$('capt').textContent=n?n[0]:'Your own weave';$('go').href='#'+(n?n[1]:'weave');$('go').textContent=n?'See the project':'Weave another'}};
 const ray=new THREE.Raycaster(),pick=(x,y)=>{ray.setFromCamera({x:x/W0*2-1,y:1-y/H0*2},cam);const h=ray.intersectObjects(ms)[0];return h&&h.object};
@@ -478,7 +478,7 @@ $('back').onclick=()=>{open(null);cv.focus({preventScroll:true})};$('go').addEve
 // Hang the visitor's weave
 let mine=null;$('off').onclick=()=>{if(mine){mine.userData.f=mine.userData.was;mine.material.map=tex(mine.userData.was);mine.material.needsUpdate=true;mine=null}open(null);cv.focus({preventScroll:true})};
 $('hang').onclick=()=>{const c=Object.assign(document.createElement('canvas'),{width:720,height:1008});stitch(c,24);const t=new THREE.CanvasTexture(c);t.anisotropy=8;
-  if(!mine)mine=ms.filter(m=>m.userData.h>5).sort((a,b)=>Math.abs(a.userData.y)-Math.abs(b.userData.y))[0];if(mine.userData.f!='mine')mine.userData.was=mine.userData.f;mine.userData.f='mine';mine.material.map=t;mine.material.needsUpdate=true;
+  if(!mine)mine=ms.find(m=>m.userData.f=='sn-1-s');if(mine.userData.f!='mine')mine.userData.was=mine.userData.f;mine.userData.f='mine';mine.material.map=t;mine.material.needsUpdate=true;
   hero.scrollIntoView();setTimeout(()=>open(mine),calm?0:700)};
 new IntersectionObserver(e=>seen=e[0].isIntersecting).observe(hero);
 let last=0;const ease=(k,dt)=>1-Math.pow(k,dt);
@@ -489,7 +489,7 @@ const tick=t=>{requestAnimationFrame(tick);const dt=Math.min(3,(t-last)/16.7||1)
   const sc=calm?0:scrollY/H0;wall.rotation.y=rot+spin+sc*.25+(sel||calm?0:Math.sin(t/2600)*.035);
   cy+=((sel?sel.userData.y-.35:-1.2)-cy)*e;cam.position.set(0,cy,back-sc*3+spin*4);cam.rotation.y=sel||calm?0:mx*-.12;
   const tan=Math.tan(cam.fov*Math.PI/360);
-  for(const m of ms){const u=m.userData,D=Math.max(u.h/(1.3*tan),W/(1.72*tan*cam.aspect));u.d+=((m===sel?R+back-D:0)-u.d)*e;m.position.x=Math.sin(u.a)*u.d;m.position.z=Math.cos(u.a)*u.d;
+  for(const m of ms){const u=m.userData,D=Math.max(u.h/(1.3*tan),u.w/(1.72*tan*cam.aspect));u.d+=((m===sel?R+back-D:0)-u.d)*e;m.position.x=Math.sin(u.a)*u.d;m.position.z=Math.cos(u.a)*u.d;
     if(m.material.map){const c=m.material.color,g=sel&&m!==sel?.25:1;c.setScalar(c.r+(g-c.r)*e)}}
   R3.render(scene,cam)};
 requestAnimationFrame(tick);
