@@ -14,12 +14,18 @@ h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}
 a{color:inherit}img{display:block;max-width:100%}
 .big{font-weight:700;font-size:clamp(38px,7.4vw,104px);line-height:.98;letter-spacing:-.055em;text-wrap:balance}
 .fat{font:400 clamp(44px,11.5vw,168px)/.95 var(--fat);letter-spacing:-.02em}
-/* Plain text buttons: a thin line that draws itself on hover */
-.btn{position:relative;flex:none;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0;border:0;background:none;color:inherit;font:500 17px "Inter Tight",Helvetica,sans-serif;letter-spacing:-.01em;text-decoration:none;cursor:pointer;transition:color .25s}
+/* One dot in every button. On hover or tap it grows until it fills the pill. */
+:root{--f:#121016;--t:#fff}:is(#cap,#contents,#ctl,#kbar,#tv,#box,#hello,#facts,#bcoffee,#snickers,#motion,#hausboom,#prudential){--f:#ff0;--t:#121016}#weave{--t:#ff0}
+.btn,.tag,#toc li a{--x:18px;position:relative;isolation:isolate;flex:none;display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 20px 0 32px;border:0;border-radius:99px;background:none;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,currentColor 34%,#0000);color:inherit;font:500 17px/1.2 "Inter Tight",Helvetica,sans-serif;letter-spacing:-.01em;text-decoration:none;cursor:pointer;translate:var(--mx,0) var(--my,0);transition:color .3s,box-shadow .3s,scale .25s,translate .35s cubic-bezier(.2,.9,.3,1.3)}
+.btn[hidden]{display:none}
+:is(.btn,.tag,#toc li a)::after{content:"";position:absolute;z-index:-1;inset:0;border-radius:99px;background:var(--f);clip-path:circle(var(--r,4px) at var(--x) 50%);transition:clip-path .5s cubic-bezier(.3,.8,.3,1)}
+.btn:has(svg){--x:calc(100% - 26px);padding:0 18px 0 22px}.btn:has(.ic){--x:26px;padding:0 22px 0 16px}.btn:has(svg){--r:0px}
 .btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;transition:transform .3s}
-.btn::before,.btn::after{content:"";position:absolute;inset:auto 0 6px;height:1px;background:currentColor;opacity:.45}.btn::after{height:2px;opacity:1;transform:scaleX(0);transform-origin:0 50%;transition:transform .35s cubic-bezier(.2,.8,.3,1)}
-.btn:is(:hover,:focus-visible,:active,[aria-pressed=true]):not(:disabled)::after{transform:none}.btn:is(:hover,:focus-visible) svg{transform:translateX(4px)}
-:is(#cap,#contents,#ctl,#kbar,#tv,#box,#hello) .btn:is(:hover,:focus-visible,:active,[aria-pressed=true]):not(:disabled){color:var(--ye)}
+:is(.btn,.tag,#toc li a):is(:focus-visible,.hit,.now,[aria-pressed=true]):not(:disabled){color:var(--t);box-shadow:inset 0 0 0 1.5px #0000}:is(.btn,.tag,#toc li a):is(:focus-visible,.hit,.now,[aria-pressed=true]):not(:disabled)::after{clip-path:circle(105% at var(--x) 50%)}
+@media(hover:hover){:is(.btn,.tag,#toc li a):hover:not(:disabled){color:var(--t);box-shadow:inset 0 0 0 1.5px #0000}:is(.btn,.tag,#toc li a):hover:not(:disabled)::after{clip-path:circle(105% at var(--x) 50%)}.btn:hover svg{transform:translateX(4px)}}
+:is(.btn,.tag,#toc li a):active{scale:.96}
+/* Quiet moving pattern behind each topic */
+.bgm{position:absolute;inset:0;z-index:-1;pointer-events:none}.bgm canvas{position:sticky;top:0;display:block;width:100%}section:has(>.bgm){position:relative;isolation:isolate}#contents,#snickers{overflow:clip!important}
 :focus-visible{outline:3px solid var(--ye);outline-offset:3px;box-shadow:0 0 0 3px #000}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -79,18 +85,16 @@ nav a:not(:first-child){position:relative}nav a:not(:first-child)::before{conten
 #toc h3 a{padding:.1em .16em;font:400 clamp(46px,min(7vw,11.5svh),100px)/1 var(--fat);letter-spacing:-.02em}
 #toc h3{margin-left:-.16em;font-size:clamp(46px,min(7vw,11.5svh),100px);line-height:1}
 #toc ul{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-#toc li a{min-height:48px;padding:0 22px;border-radius:99px;background:#ffffff14;box-shadow:inset 0 0 0 1px #ffffff1f;font-weight:500;font-size:clamp(17px,1.6vw,22px);letter-spacing:-.02em;transition:color .25s,background .25s}
+#toc li a{cursor:grab;font-size:clamp(17px,1.5vw,20px)}
 #toc.pick>div:not(.in){opacity:.38}#toc>div{transition:opacity .25s}
-/* One yellow pill. It glides behind whatever is chosen. */
-#toc>div{position:relative;z-index:1}#toc>#frame{position:absolute;z-index:0;left:0;top:0;border-radius:99px;background:var(--ye);box-shadow:0 8px 28px #ffff002e;pointer-events:none;transition:transform .42s cubic-bezier(.2,.9,.3,1.08),width .42s cubic-bezier(.2,.9,.3,1.08),height .42s cubic-bezier(.2,.9,.3,1.08),opacity .25s}#toc>#frame.held{transition:none;z-index:2}#toc>div:has(a.held){z-index:3}
-#toc.pick>#frame{opacity:0}#toc h3 a.now{color:var(--ye)}#toc li a.now{color:var(--ink);background:#0000;box-shadow:none}
+#toc>div{position:relative;z-index:1}#toc>div:has(a.held){z-index:3}#frame{display:none}#toc h3 a.now{color:var(--ye)}
 #stage{display:grid;gap:26px}
 #spot{height:min(54svh,480px);display:grid;place-items:center;perspective:1100px}
 #obj{position:relative;cursor:grab;touch-action:pan-y;user-select:none;transition:width .45s cubic-bezier(.2,.9,.3,1.05),height .45s cubic-bezier(.2,.9,.3,1.05),transform .35s}#obj.held{cursor:grabbing;transition:width .45s,height .45s}
 #obj{border-radius:16px;overflow:hidden}#obj :is(img,video){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s;pointer-events:none}#obj .show{opacity:1}
 #say{display:flex;gap:12px 20px;align-items:center;justify-content:space-between;min-height:52px}#say p{line-height:1.3;font-size:17px}#say p strong{display:block;font-size:20px;letter-spacing:-.02em}
-.tag{grid-column:1/-1;justify-self:start;display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:99px;background:color-mix(in srgb,currentColor 9%,#0000);box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 22%,#0000);text-decoration:none;font-weight:600;transition:background .25s,transform .3s cubic-bezier(.2,.9,.3,1.4)}.tag:hover{background:color-mix(in srgb,currentColor 18%,#0000)}.tag:active{transform:scale(.96)}
-@media(max-width:820px){#contents{grid-template-columns:minmax(0,1fr);gap:20px}#stage{order:0;gap:10px}#toc{order:1;gap:12px}#spot{height:28svh}#toc ul{gap:6px;margin-top:6px}#toc li a{padding:0 11px;font-size:16px;min-height:44px}#say p strong{font-size:18px}#say p{font-size:15px}}
+.tag{grid-column:1/-1;justify-self:start}
+@media(max-width:820px){#contents{grid-template-columns:minmax(0,1fr);gap:20px}#stage{order:0;gap:10px}#toc{order:1;gap:12px}#spot{height:28svh}#toc ul{gap:6px;margin-top:6px}#toc li a{--x:11px;padding:0 9px 0 20px;min-height:44px;font-size:15px}#say p strong{font-size:18px}#say p{font-size:15px}}
 </style>
 <section id="contents" aria-labelledby="toch"><h2 class="big" id="toch">Table of contents</h2>
 <div id="toc">
@@ -143,11 +147,10 @@ nav a:not(:first-child){position:relative}nav a:not(:first-child)::before{conten
 .film{flex:1 1 0;transition:flex-grow .65s cubic-bezier(.2,.8,.2,1)}.film.main{flex-grow:2}
 .film [data-film]{display:block;width:100%;padding:0;border:0;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#0003;cursor:pointer}
 .film h3{margin-top:12px;font-size:17px;line-height:1.3;letter-spacing:-.01em}
-.cuts{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:2px}.cuts .btn{font-size:16px;opacity:.7;transition:opacity .25s}.cuts .btn:is(:hover,[aria-current]){opacity:1}
-.cuts .btn[aria-current]:not(:hover)::after{transform:scaleX(var(--p,0));transition:none}
-main .cuts .btn:is(:hover,[aria-current]){color:var(--ye)}
+.cuts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.cuts .btn{--x:15px;font-size:15px;min-height:44px;padding:0 15px 0 27px}
+.cuts .btn[aria-current]{box-shadow:inset 0 0 0 1.5px var(--f)}.cuts .btn::before{content:"";position:absolute;z-index:-2;inset:0;border-radius:99px;background:var(--f);opacity:.28;clip-path:inset(0 calc(100% - var(--p,0)*100%) 0 0 round 99px)}.cuts .btn:not([aria-current])::before{display:none}
 @media(hover:hover){.film .loop.on{transform:perspective(1400px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}.film:not(.main) .loop{opacity:.6}}
-@media(max-width:760px){#duo{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;min-height:0}.cuts{gap:0 18px}}
+@media(max-width:760px){#duo{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;min-height:0}}
 </style>
 <section class="pj" id="bcoffee"><header><a class="tag" href="#contents" aria-label="Design, back to table of contents">Design</a><h2 class="fat">B Coffee</h2><b>Brand identity, campaign, booth and TVC, 2024</b><p>A coffee brand built around one line: just sip and smile. The logo pours a cup inside the letter B, and its winding pattern runs across cups, merchandise, a food truck, billboards and a TV commercial.</p></header>
 <div id="duo">
@@ -262,8 +265,8 @@ main .cuts .btn:is(:hover,[aria-current]){color:var(--ye)}
 @media(max-width:680px){#path>div{grid-template-columns:minmax(0,1fr)}#path h2{position:static}#path li{grid-template-columns:minmax(0,1fr)}#path li p{grid-column:1}}
 #hello{background:var(--in);color:#fff;min-height:80svh;display:flex;flex-direction:column;justify-content:space-between;gap:48px;padding-bottom:28px;background-image:linear-gradient(#ffffff38 1px,#0000 1px),linear-gradient(90deg,#ffffff38 1px,#0000 1px);background-size:clamp(90px,10vw,150px) clamp(54px,6vw,88px)}
 #hello .fat{color:var(--ye)}#hello p{font-size:clamp(18px,1.7vw,23px);max-width:32em;margin:20px 0 28px}
-#hello .btn{margin:0 28px 10px 0}#hello .btn .ic{width:22px;height:22px;fill:currentColor;stroke:none}#hello .btn:is(:hover,:focus-visible) .ic{transform:none}
-.again{display:flex;flex-wrap:wrap;gap:4px 28px;padding-right:64px}#hello .again .btn{margin:0}.again .btn:is(:hover,:focus-visible) svg{transform:translateY(-4px)}
+#hello .btn{margin:0 10px 10px 0}#hello .btn .ic{width:22px;height:22px;fill:currentColor;stroke:none}#hello .btn:is(:hover,:focus-visible) .ic{transform:none}
+.again{display:flex;flex-wrap:wrap;gap:8px;padding-right:64px}#hello .again .btn{margin:0}.again .btn:is(:hover,:focus-visible) svg{transform:translateY(-4px)}
 </style>
 <section id="path"><div><h2 class="big">How I got here</h2><ol>
 <li class="win"><span>2026</span><h3>Best Technical Execution, Mograph Luminar</h3><p>Awarded at the final year project exhibition for technical performance and execution in motion graphics.</p></li>
@@ -545,4 +548,45 @@ spot.addEventListener('pointermove',e=>{if(e.pointerType!='mouse'||calm||e.butto
 spot.addEventListener('pointerleave',()=>{if(!obj.classList.contains('held'))obj.style.transform=''});
 new IntersectionObserver(([e])=>{seen=e.isIntersecting;media(shown)},{threshold:.25}).observe($('contents'));
 new ResizeObserver(()=>{place();size()}).observe(toc);document.fonts&&document.fonts.ready.then(place)}
+
+{const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,B='.btn,.tag,#toc li a';
+// Buttons lean towards the cursor; a tap fills them for a moment
+document.addEventListener('pointerover',e=>{const b=e.target.closest&&e.target.closest(B);if(!b||calm||e.pointerType!='mouse'||b._m)return;b._m=1;
+ b.addEventListener('pointermove',e=>{if(e.buttons)return;const r=b.getBoundingClientRect();b.style.setProperty('--mx',((e.clientX-r.left)/r.width-.5)*10+'px');b.style.setProperty('--my',((e.clientY-r.top)/r.height-.5)*8+'px')});
+ b.addEventListener('pointerleave',()=>{b.style.removeProperty('--mx');b.style.removeProperty('--my')})});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest(B);if(b){b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),420)}});
+
+const {sin,cos,PI,abs,floor,max,min}=Math,line=(c,f,a,b,n)=>{c.beginPath();for(let i=a;i<=b;i+=n)f(i);c.stroke()},rnd=n=>{const x=sin(n*127.1)*43758.5;return x-floor(x)};
+const cells=(c,w,h,t,oy)=>{const v=innerWidth,cw=max(90,min(v*.1,150)),ch=max(54,min(v*.06,88));for(let y=floor(oy/ch);y*ch<oy+h;y++)for(let x=0;x*cw<w;x++){const k=max(0,sin(t*.5+rnd(x*7+y*31)*6.28)-.72)/.28;if(k){c.globalAlpha=k*c.a;c.fillRect(x*cw+1,y*ch-oy+1,cw-1,ch-1)}}};
+const dots=(c,w,h,t)=>{for(let y=18;y<h;y+=36)for(let x=18;x<w;x+=36){const k=sin(x*.007+t*.7)+sin(y*.009-t*.5+x*.003);c.globalAlpha=c.a*(.5+k*.25);const r=1.1+max(0,k)*.9;c.fillRect(x-r,y-r,r*2,r*2)}};
+const waves=(n,amp,v)=>(c,w,h,t)=>{for(let i=0;i<n;i++){const y=h*(i+.5)/n;line(c,x=>c.lineTo(x,y+sin(x*.004+t*v+i*.7)*amp+sin(x*.0021-t*v*.6+i)*amp),0,w+20,20)}};
+const P={
+intro:[.07,cells],hello:[.16,cells],facts:[.4,dots],contents:[.36,dots],path:[.1,waves(7,26,.35)],
+// woven diamonds that breathe
+kelarai:[.13,(c,w,h,t)=>{const s=46;for(let j=0;j*s<h+s;j++)for(let i=j&1;i*s<w+s;i+=2){const k=.5+.5*sin(i*.35+j*.28-t*.8),r=s*(.35+k*.6);c.globalAlpha=c.a*(.35+k*.65);c.beginPath();c.moveTo(i*s,j*s-r);c.lineTo(i*s+r,j*s);c.lineTo(i*s,j*s+r);c.lineTo(i*s-r,j*s);c.closePath();c.stroke()}}],
+// strands sliding over and under
+weave:[.07,(c,w,h,t)=>{c.lineWidth=9;c.setLineDash([70,26]);for(let i=0;i*48<w;i++){c.lineDashOffset=(i&1?1:-1)*t*14+i*48;line(c,y=>c.lineTo(i*48+24,y),0,h,h)}for(let i=0;i*48<h;i++){c.lineDashOffset=(i&1?-1:1)*t*14+i*48;line(c,x=>c.lineTo(x,i*48+24),0,w,w)}}],
+// steam
+bcoffee:[.2,(c,w,h,t)=>{const n=max(5,floor(w/110));for(let i=0;i<n;i++){const x=w*(i+.5)/n;line(c,y=>c.lineTo(x+sin(y*.009+t*.9+i*1.7)*22+sin(y*.004+t*.5+i)*18,y),0,h+16,16)}}],
+// slanted wrapper stripes
+snickers:[.06,(c,w,h,t)=>{c.lineWidth=22;const o=t*16%88;for(let x=-h-88;x<w+88;x+=88){c.beginPath();c.moveTo(x+o,h);c.lineTo(x+o+h*.6,0);c.stroke()}}],
+// windows switching on and off
+chowkit:[.08,(c,w,h,t)=>{for(let y=0;y*58<h;y++)for(let x=0;x*42<w;x++){c.globalAlpha=c.a*max(.12,sin(t*.45+rnd(x*13+y*57)*6.28));c.fillRect(x*42+11,y*58+13,20,32)}}],
+// equaliser
+sonic:[.1,(c,w,h,t)=>{for(let x=0;x*22<w;x++){const k=h*(.05+.2*abs(sin(x*.31+t*1.1)*cos(x*.13-t*.7)));c.fillRect(x*22+5,h/2-k,12,k*2)}}],
+// easing curves with a runner on each
+motion:[.2,(c,w,h,t)=>{for(let i=0;i<6;i++){const p=1.5+i*.8,E=x=>x<.5?.5*(2*x)**p:1-.5*(2-2*x)**p,q=(t*.09+i*.13)%1;c.globalAlpha=c.a*.7;line(c,x=>c.lineTo(x*w,h*(.92-.84*E(x))),0,1.001,.02);c.globalAlpha=c.a*2.4;c.beginPath();c.arc(q*w,h*(.92-.84*E(q)),5,0,7);c.fill()}}],
+// speed lines
+proton:[.16,(c,w,h,t)=>{for(let i=0;i<h/26;i++){const l=80+rnd(i)*240,v=40+rnd(i+9)*110,x=(rnd(i+4)*w+t*v)%(w+l*2)-l;c.lineWidth=1+rnd(i+2)*2;c.beginPath();c.moveTo(x,i*26+13);c.lineTo(x+l,i*26+13);c.stroke()}}],
+// slow rings
+prudential:[.22,(c,w,h,t)=>{const R=Math.hypot(w,h);for(let i=0;i<9;i++){const k=(i/9+t*.028)%1;c.globalAlpha=c.a*sin(k*PI);c.beginPath();c.arc(w*.82,h*.3,k*R,0,7);c.stroke()}}],
+kfc:[.16,waves(12,14,.6)],
+// bubbles
+hausboom:[.26,(c,w,h,t)=>{const n=w<700?22:46;for(let i=0;i<n;i++){const r=3+rnd(i)*17,y=h+30-(rnd(i+3)*h+t*(14+rnd(i+5)*30))%(h+60);c.beginPath();c.arc(rnd(i+1)*w+sin(t*.8+i)*12,y,r,0,7);c.stroke()}}]};
+const L=[];let mx=0,my=0,sx=0,sy=0;addEventListener('pointermove',e=>{if(e.pointerType=='mouse'){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5}},{passive:true});
+const draw=(o,t)=>{const {c,s,a,f,v}=o,w=o.w,h=o.h;if(!w)return;c.setTransform(o.d,0,0,o.d,0,0);c.clearRect(0,0,w,h);c.fillStyle=c.strokeStyle=o.col;c.a=c.globalAlpha=a;c.lineWidth=1.5;c.setLineDash([]);if(f!=cells)c.setTransform(o.d*1.03,0,0,o.d*1.03,(-sx*18-w*.015)*o.d,(-sy*18-h*.015)*o.d);f(c,w,h,t,f==cells?max(0,v.getBoundingClientRect().top-s.getBoundingClientRect().top):0)};
+const io=new IntersectionObserver(E=>E.forEach(e=>{const o=L.find(o=>o.s==e.target);o.on=e.isIntersecting;o.on&&draw(o,o.t||8)}));
+const ro=new ResizeObserver(E=>E.forEach(e=>{const o=L.find(o=>o.s==e.target),w=o.s.clientWidth,h=min(o.s.offsetHeight,max(innerHeight,screen.height>innerHeight&&innerWidth<800?screen.height:0));if(w==o.w&&h==o.h)return;o.w=w;o.h=h;o.d=min(devicePixelRatio||1,1.5);o.v.width=w*o.d;o.v.height=h*o.d;o.v.style.height=h+'px';draw(o,o.t||8)}));
+for(const k in P){const s=document.getElementById(k);if(!s)continue;const b=document.createElement('div'),v=document.createElement('canvas');b.className='bgm';b.setAttribute('aria-hidden','true');b.append(v);s.append(b);const o={s,v,c:v.getContext('2d'),a:P[k][0],f:P[k][1],col:k=='intro'||k=='path'?'#4318cc':getComputedStyle(s).color};L.push(o);io.observe(s);ro.observe(s)}
+let last=0;const run=n=>{requestAnimationFrame(run);if(n-last<32||document.hidden)return;last=n;sx+=(mx-sx)*.06;sy+=(my-sy)*.06;L.forEach(o=>{if(o.on)draw(o,o.t=n/1000+8)})};calm||requestAnimationFrame(run)}
 </script></body></html>
