@@ -3,7 +3,7 @@
 <title>Faez portfolio</title>
 <meta name="claude:search" content="Portfolio website of Faez, a graphic designer, motion designer and editor from Shah Alam, Malaysia. Visitors spin a curved 3D wall of posters, open each project, and weave their own kelarai motif to hang on the wall. Bold indigo and yellow with very large type, grid lines, project chapters, a timeline and a contact section.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link href="https://fonts.googleapis.com/css2?family=Gasoek+One&family=Inter+Tight:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gasoek+One&family=Inter+Tight:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@1,6..72,400..500&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--in:#4318cc;--ye:#ff0;--ink:#121016;--pad:clamp(16px,5vw,72px);--fat:"Gasoek One",Impact,"Arial Black",sans-serif}
 *{box-sizing:border-box;min-width:0}
@@ -12,18 +12,32 @@ body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.5 "Inter Tight",H
 section{padding:clamp(56px,9vw,120px) var(--pad)}
 h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}
 a{color:inherit}img{display:block;max-width:100%}
-.big{font-weight:700;font-size:clamp(38px,7.4vw,104px);line-height:.98;letter-spacing:-.055em;text-wrap:balance}
+.big{font-weight:500;font-size:clamp(38px,7.4vw,104px);line-height:.98;letter-spacing:-.055em;text-wrap:balance}
 .fat{font:400 clamp(44px,11.5vw,168px)/.95 var(--fat);letter-spacing:-.02em}
-/* Solid buttons: --b/--k rest, --f/--t when chosen or hovered */
-:root{--b:#121016;--k:#fff;--f:#4318cc;--t:#fff}:is(#cap,#contents,#ctl,#kbar,#tv,#box,#hello,#facts,#bcoffee,#snickers,#motion,#hausboom,#prudential){--b:#fff;--k:#121016;--f:#ff0;--t:#121016}
-.btn,.tag,#toc li a{position:relative;flex:none;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 20px;border:0;border-radius:14px;background:var(--b);color:var(--k);font:600 16px/1.2 "Inter Tight",Helvetica,sans-serif;letter-spacing:-.01em;text-decoration:none;cursor:pointer;translate:var(--mx,0) var(--my,0);transition:color .2s,background .2s,scale .25s cubic-bezier(.2,.9,.3,1.5),translate .35s cubic-bezier(.2,.9,.3,1.3)}
-.btn[hidden]{display:none}#contents #toc li a,.cuts .btn{--b:#2b2833;--k:#fff}#bcoffee .cuts .btn{--b:#2525a3}
-.btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;transition:transform .3s}
-:is(.btn,.tag,#toc li a):is(:focus-visible,.hit,.now,[aria-pressed=true],[aria-current]):not(:disabled){background:var(--f);color:var(--t)}
-@media(hover:hover){:is(.btn,.tag,#toc li a):hover:not(:disabled){background:var(--f);color:var(--t)}.btn:hover svg{transform:translateX(4px)}}
-:is(.btn,.tag,#toc li a):active{scale:.95}
-/* One soft light drifting slowly behind each topic */
-.bgm{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:clip}.bgm i{position:sticky;top:0;display:block;width:max(70vw,520px);height:max(70vw,520px);background:radial-gradient(closest-side,var(--g),color-mix(in srgb,var(--g) 74%,#0000) 25%,color-mix(in srgb,var(--g) 38%,#0000) 50%,color-mix(in srgb,var(--g) 11%,#0000) 75%,#0000);animation:drift 22s ease-in-out infinite alternate paused}.bgm.on i{animation-play-state:running}@keyframes drift{from{transform:translate(-26vw,-24vh)}to{transform:translate(50vw,6vh)}}@media(prefers-reduced-motion:reduce){.bgm i{animation:none}}section>.bgm::after{content:"";position:absolute;inset:0;background:var(--grain);opacity:.022}section:has(>.bgm){position:relative;isolation:isolate}#contents,#snickers{overflow:clip!important}
+/* Type: a plain sans next to a serif italic */
+em,.it{font-family:"Newsreader",Georgia,serif;font-style:italic;font-weight:400;font-optical-sizing:auto;letter-spacing:-.045em}
+.mix{font:500 clamp(52px,11vw,160px)/.95 "Inter Tight",Helvetica,sans-serif;letter-spacing:-.06em;padding-bottom:.08em}.mix em{font-size:1.06em;padding-right:.06em}.big em{font-size:1.06em}
+/* Buttons are selection boxes: a thin frame with a handle on every corner. --f/--t when chosen */
+:root{--f:#121016;--t:#fff}:is(#cap,#contents,#ctl,#kbar,#tv,#box,#hello,#facts,#bcoffee,#snickers,#motion,#hausboom,#prudential){--f:#ff0;--t:#121016}#weave{--t:#ff0}
+.btn,.tag{position:relative;flex:none;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;margin:4px;padding:0 18px;border:0;border-radius:0;background:none;box-shadow:inset 0 0 0 1.25px color-mix(in srgb,currentColor 55%,#0000);color:inherit;font:500 16px/1.2 "Inter Tight",Helvetica,sans-serif;letter-spacing:-.015em;text-decoration:none;cursor:pointer;translate:var(--mx,0) var(--my,0);transition:color .15s,background .15s,scale .25s cubic-bezier(.2,.9,.3,1.5),translate .35s cubic-bezier(.2,.9,.3,1.3)}
+.btn[hidden]{display:none}.tag{font:italic 400 21px/1 "Newsreader",Georgia,serif;letter-spacing:-.03em}
+:is(.btn,.tag)::before{content:"";position:absolute;inset:-3.5px;pointer-events:none;--q:linear-gradient(currentColor,currentColor);background:var(--q) 0 0,var(--q) 100% 0,var(--q) 0 100%,var(--q) 100% 100%;background-size:7px 7px;background-repeat:no-repeat;transition:inset .3s cubic-bezier(.2,.9,.3,1.6)}
+.btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.75;transition:transform .3s}
+:is(.btn,.tag):is(:focus-visible,.hit,[aria-pressed=true],[aria-current]):not(:disabled){background:var(--f);color:var(--t);box-shadow:none}:is(.btn,.tag):is(:focus-visible,.hit,[aria-pressed=true],[aria-current])::before{color:var(--f)}
+@media(hover:hover){:is(.btn,.tag):hover:not(:disabled){background:var(--f);color:var(--t);box-shadow:none}:is(.btn,.tag):hover:not(:disabled)::before{inset:-8px;color:var(--f)}.btn:hover svg{transform:translateX(4px)}}
+:is(.btn,.tag):active{scale:.95}
+/* Transform box: drag to move, corners and sides to stretch, the round handle to rotate */
+.tf{position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none;cursor:move;--c:#8f8b99}
+.tf::before{content:"";position:absolute;inset:0;border:1.25px solid var(--c);pointer-events:none}.tf>i{position:absolute;z-index:2;left:calc(var(--u)*100%);top:calc(var(--w)*100%);width:9px;height:9px;margin:-4.5px;border:1.25px solid var(--c);background:var(--bg,var(--ink));touch-action:none}.tf>i::after{content:"";position:absolute;inset:-9px}
+.tf>i.r{left:calc(100% + 16px);border-radius:50%;cursor:grab}.tf>i.r::before{content:"";position:absolute;right:100%;top:50%;width:12px;height:1.25px;margin-top:-.6px;background:var(--c)}.tf>i.r::after{inset:-14px -16px -14px -6px}
+.tf.held{z-index:5}.tf:is(.now,.held,:focus-visible){--c:var(--sel,var(--ye));outline:0}.tf:is(.now,.held)>i{background:var(--c)}
+/* Chapter pages */
+.chap{--sel:var(--in);--bg:var(--ye);background:var(--ye);color:var(--ink);min-height:min(100svh,860px);display:flex;flex-direction:column;justify-content:space-between;gap:80px;padding-block:clamp(88px,12vh,120px) clamp(36px,7vh,72px);overflow:clip}
+.run{display:flex;justify-content:space-between;font-weight:500;font-size:clamp(17px,1.5vw,21px);letter-spacing:-.03em}.run em{font-size:1.1em}
+.chap .kind{font-size:clamp(20px,2vw,28px);margin-bottom:14px}.chap h2{display:flex;align-items:baseline;flex-wrap:wrap;gap:.1em .2em;font-size:clamp(58px,9.6vw,164px);line-height:1}.chap h2 .tf{--c:#12101655;padding:.02em .12em .1em .08em;display:inline-block;transition:color .3s}.chap h2 .tf:is(.now,.held){--c:var(--sel)}
+.chap .ln{align-self:center;flex:1 1 40px;height:3px;background:currentColor;transform-origin:0 50%;transform:scaleX(0);transition:transform 1.1s cubic-bezier(.2,.8,.2,1) .15s}.chap.on .ln{transform:none}
+.chap .no{align-self:center;font-variant-numeric:lining-nums;display:flex;gap:.18em;padding:.12em;border:0;background:none;color:var(--ye);font:italic 400 .5em/1 "Newsreader",Georgia,serif;letter-spacing:0;font-variant-numeric:lining-nums;cursor:pointer}.chap .no span{position:relative;isolation:isolate;display:grid;place-items:center;width:1.45em;height:1.45em;scale:0;rotate:-180deg;transition:scale .6s cubic-bezier(.2,.9,.3,1.3) .7s,rotate .9s cubic-bezier(.2,.9,.3,1.1) .7s}.chap .no span+span{transition-delay:.85s}.chap .no span::before{content:"";position:absolute;z-index:-1;inset:.14em;background:var(--ink);transform:rotate(45deg);transition:transform .7s cubic-bezier(.2,.9,.3,1.2)}.chap.on .no span{scale:1;rotate:0deg}.chap .no.sp span::before{transform:rotate(405deg)}@media(hover:hover){.chap .no:hover span::before{transform:rotate(225deg)}}
+@media(max-width:760px){.chap{min-height:86svh}.chap .ln{flex-basis:80px}.chap h2{font-size:clamp(58px,19vw,120px)}}
 :focus-visible{outline:3px solid var(--ye);outline-offset:3px;box-shadow:0 0 0 3px #000}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -69,36 +83,36 @@ nav a:not(:first-child){position:relative}nav a:not(:first-child)::before{conten
 @media(max-width:680px){#intro img{width:calc(100% + 24px);max-width:none;margin-inline:-12px}#facts{grid-template-columns:repeat(2,minmax(0,1fr))}#facts div:first-child{grid-column:1/-1}}
 </style>
 <section id="intro">
-<div><h2 class="big">I’m Faez. I design for print, screen and motion.</h2><p>Based in Shah Alam, Selangor. I work across posters, identity, 3D and video, with a strong passion for visual storytelling. I’m always eager to learn, explore and refine my craft.</p></div>
+<div><h2 class="big">I’m Faez. I design for <em>print, screen</em> and <em>motion.</em></h2><p>Based in Shah Alam, Selangor. I work across posters, identity, 3D and video, with a strong passion for visual storytelling. I’m always eager to learn, explore and refine my craft.</p></div>
 <img src="img/faez-cut.webp" width="740" height="709" alt="Faez in a dark denim jacket, white shirt and navy tie">
 </section>
 <section id="facts" aria-label="Experience, software and skills"><div><h3>Experience</h3><ul><li>Intern at Naga DDB Tribal, April 2026 to January 2027</li></ul></div><div><h3>Software</h3><ul><li>Illustrator</li><li>After Effects</li><li>Photoshop</li><li>CapCut</li></ul></div><div><h3>How I work</h3><ul><li>Team collaboration</li><li>Adaptable mindset</li><li>Creative ideation</li></ul></div>
 </section>
 
 <style>
-#contents{background:var(--ink);color:#fff;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,2.4vw,32px) 14px;align-items:stretch;padding-block:clamp(40px,8svh,88px)}
-#contents>h2{grid-column:1/-1;font-size:clamp(34px,4.4vw,64px);font-weight:600;letter-spacing:-.055em;line-height:1}
-#toc{display:grid;gap:14px}#frame{display:none}
-#toc>div:not(#frame),#stage{position:relative;background:#1d1b22;border-radius:26px;transition:background .35s}
-#toc>div:not(#frame){z-index:1;display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);gap:16px;align-items:start;padding:18px 18px 18px 26px}#toc>div.in{background:#282530}#toc>div:not(#frame):has(a.held){z-index:3}
-#toc a{text-decoration:none;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none}
-#toc h3{font-size:inherit}#toc h3 a{display:inline-block;padding:8px 0;font:600 clamp(34px,3.7vw,56px)/1 "Inter Tight",Helvetica,sans-serif;letter-spacing:-.055em;transition:color .25s}#toc h3 a.now{color:var(--ye)}@media(hover:hover){#toc h3 a:hover{color:var(--ye)}}
-#toc ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-#contents #toc li a{--b:#34313d;display:flex;justify-content:flex-start;gap:12px;min-height:60px;padding:8px;border-radius:16px;font-size:17px;letter-spacing:-.025em;white-space:nowrap}#toc .in li a:not(.now){--b:#3d3947!important}
-#toc li img{flex:none;width:44px;height:44px;border-radius:10px;object-fit:cover;pointer-events:none;transition:transform .45s cubic-bezier(.2,.9,.3,1.5)}#toc li a.now img{transform:scale(1.06) rotate(-5deg)}
-#stage{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:18px;padding:18px;touch-action:pan-y}
-#spot{min-height:min(44svh,400px);display:grid;place-items:center;perspective:1100px}
-#obj{position:relative;border-radius:16px;overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;transition:width .45s cubic-bezier(.2,.9,.3,1.05),height .45s cubic-bezier(.2,.9,.3,1.05),transform .35s}#obj.held{cursor:grabbing;transition:width .45s,height .45s}
+#contents{background:#121212;--bg:#121212;color:#fff;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vh,48px) clamp(28px,4vw,64px);align-items:end;padding-block:clamp(84px,11vh,110px) clamp(36px,6vh,72px);overflow:clip}
+#contents .run,#contents>h2{grid-column:1/-1}
+#contents>h2{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 .2em;font-size:clamp(50px,7.4vw,112px);letter-spacing:-.055em;line-height:1}#contents>h2 .sm{font-size:.52em}
+@media(max-width:480px){#contents>h2{font-size:12.2vw}}#mark{font:inherit;line-height:0;padding:0;margin-left:.2em;align-self:center;border:0;background:none;cursor:pointer;height:.78em}#mark svg{height:100%;fill:#0000;stroke:var(--ye);stroke-width:6;stroke-linejoin:round;overflow:visible}#mark path,#mark circle{transition:transform .6s cubic-bezier(.2,.9,.3,1.5),fill .25s;transform-box:fill-box;transform-origin:50% 50%}#mark:is(:hover,.sp) path:first-child{transform:translate(-14px,-10px) rotate(-10deg)}#mark:is(:hover,.sp) path:nth-child(2){transform:translate(8px,10px) rotate(4deg)}#mark:is(:hover,.sp) circle{transform:translate(14px,-22px);fill:var(--ye)}
+#toc{align-self:center;display:grid;gap:clamp(26px,4.6vh,44px)}#frame{display:none}
+#toc>div:not(#frame){position:relative;z-index:1}#toc>div:not(#frame):has(a.held){z-index:3}
+#toc a{color:inherit;text-decoration:none}
+#toc h3{font-size:inherit;line-height:1}#toc h3 a{display:inline-block;padding:10px 0;margin-bottom:8px;font:500 18px/1.2 "Inter Tight",Helvetica,sans-serif;letter-spacing:-.02em;color:#a9a5b3;transition:color .2s}#toc h3 a.now{color:var(--ye)}@media(hover:hover){#toc h3 a:hover{color:var(--ye)}}
+#toc ul{display:flex;flex-wrap:wrap;gap:20px 38px}
+#toc li a{display:block;padding:.12em .36em .22em .3em;font:italic 400 clamp(27px,2.45vw,42px)/1.05 "Newsreader",Georgia,serif;letter-spacing:-.045em;white-space:nowrap}#toc li a.now{color:var(--ye)}
+#stage{display:grid;gap:18px}
+#spot{height:min(50svh,430px);display:grid;place-items:center;perspective:1100px}
+#obj{transition:width .45s cubic-bezier(.2,.9,.3,1.05),height .45s cubic-bezier(.2,.9,.3,1.05)}#obj::before,#obj>i{opacity:0;transition:opacity .2s}#obj:is(:hover,.held)::before,#obj:is(:hover,.held)>i{opacity:1}
 #obj .m,#obj .m *{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}#obj .m{opacity:0;transition:opacity .3s}#obj .show{opacity:1}#obj video{opacity:0}#obj video.on{opacity:1}
-#say{display:flex;gap:12px 20px;align-items:center;justify-content:space-between;min-height:56px;padding-left:8px}#say p{line-height:1.3;font-size:16px;color:#c9c5d3}#say p strong{display:block;font-size:24px;font-weight:600;letter-spacing:-.04em;line-height:1.15;color:#fff}
+#say{display:flex;gap:12px 20px;align-items:center;justify-content:space-between;min-height:64px}#say p{line-height:1.3;font-size:16px;color:#bdbac6}#say p strong{display:block;font:italic 400 28px/1.1 "Newsreader",Georgia,serif;letter-spacing:-.035em;color:#fff}
 .tag{grid-column:1/-1;justify-self:start}
-@media(max-width:820px){#contents{grid-template-columns:minmax(0,1fr);gap:12px}#contents>h2{margin-bottom:10px}#stage{order:0;padding:12px;gap:12px;border-radius:24px}#toc{order:1;gap:12px}#spot{height:30svh;min-height:0}#toc>div:not(#frame){grid-template-columns:minmax(0,1fr);gap:8px;padding:10px 12px 12px;border-radius:24px}#toc h3 a{padding:8px 6px;font-size:34px}#contents #toc li a{gap:10px;min-height:56px;padding:7px;font-size:16px;border-radius:15px}#toc li img{width:42px;height:42px}#say{min-height:84px}#say p{font-size:15px}#say p strong{font-size:21px}#say .btn{padding:0 16px}}
+@media(max-width:820px){#contents{grid-template-columns:minmax(0,1fr);gap:26px}#stage{order:0;gap:12px}#toc{order:1;gap:22px}#spot{height:28svh}#toc ul{gap:18px 34px}#toc li a{font-size:29px}#toc h3 a{margin-bottom:4px}#say{min-height:80px}#say p{font-size:15px}.tf>i{width:8px;height:8px;margin:-4px}}
 </style>
-<section id="contents" aria-labelledby="toch"><h2 class="big" id="toch">Table of contents</h2>
+<section id="contents" aria-labelledby="toch"><p class="run"><span>Faez’s <em>Selected</em> Work</span><span>2026</span></p><h2 class="big" id="toch" aria-label="Table of contents"><span>Table</span><em class="sm">of</em><em>Contents</em><button id="mark" aria-label="Play with the logo"><svg viewBox="0 0 222 275" aria-hidden="true"><path d="M8 55h78q6 0 6 6v98q0 8-8 8H12q-12 0-12-12V63q0-8 8-8zM105 55h78q12 0 12 12v194q0 12-12 12H0v-80q0-11 11-11h173v-14h-79z"/><circle cx="196" cy="30" r="26"/></svg></button></h2>
 <div id="toc">
-<div><h3><a href="#kelarai">Design</a></h3><ul><li><a href="#kelarai">Kelarai</a></li><li><a href="#bcoffee">B Coffee</a></li><li><a href="#snickers">Snickers</a></li><li><a href="#chowkit">Chow Kit</a></li></ul></div>
-<div><h3><a href="#sonic">Motion</a></h3><ul><li><a href="#sonic">SonicBlend</a></li><li><a href="#motion">In motion</a></li></ul></div>
-<div><h3><a href="#proton">Editing</a></h3><ul><li><a href="#proton">Proton</a></li><li><a href="#prudential">Prudential</a></li><li><a href="#kfc">KFC</a></li><li><a href="#hausboom">Hausboom</a></li></ul></div>
+<div><h3><a href="#design">Design</a></h3><ul><li><a href="#kelarai">Kelarai</a></li><li><a href="#bcoffee">B Coffee</a></li><li><a href="#snickers">Snickers</a></li><li><a href="#chowkit">Chow Kit</a></li></ul></div>
+<div><h3><a href="#moving">Motion</a></h3><ul><li><a href="#sonic">SonicBlend</a></li><li><a href="#motion">In motion</a></li></ul></div>
+<div><h3><a href="#editing">Editing</a></h3><ul><li><a href="#proton">Proton</a></li><li><a href="#prudential">Prudential</a></li><li><a href="#kfc">KFC</a></li><li><a href="#hausboom">Hausboom</a></li></ul></div>
 <div id="frame" aria-hidden="true"></div></div>
 <div id="stage"><div id="spot"><div id="obj" aria-hidden="true"></div></div>
 <div id="say"><p id="sayt"></p><a class="btn" id="open" href="#kelarai"><span id="opent">Open</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a></div></div></section>
@@ -122,7 +136,8 @@ nav a:not(:first-child){position:relative}nav a:not(:first-child)::before{conten
 #kelarai{background:#fffaf0}#bcoffee{background:#00007a;color:#fff}#snickers{background:#111;color:#fff}#sonic{background:#a568de;color:#170a2b}#motion,#hausboom{background:#111;color:#fff}
 </style>
 <main id="work">
-<section class="pj" id="kelarai"><header><a class="tag" href="#contents" aria-label="Design, back to table of contents">Design</a><h2 class="fat">Kelarai</h2><b>Digital preservation of traditional Malay motifs, 2026</b><p>Kelarai is the patterned weave of Malay mats and baskets. This campaign takes 12 motifs, grouped as fauna, flora, human and abstract, and brings them back through motion design, AR posters and interactive motion tracking.</p></header><div class="g" data-p="kelarai"></div></section>
+<section class="chap" id="design"><p class="run"><span>Faez’s <em>Selected</em> Work</span><span>2026</span></p><div><p class="kind it">type of work:</p><h2 class="mix"><span>Graphic</span><em class="tf">Design</em><span class="ln"></span><button class="no" aria-label="Chapter 1"><span>0</span><span>1</span></button></h2></div></section>
+<section class="pj" id="kelarai"><header><a class="tag" href="#contents" aria-label="Design, back to table of contents">Design</a><h2 class="mix"><em>Kelarai</em></h2><b>Digital preservation of traditional Malay motifs, 2026</b><p>Kelarai is the patterned weave of Malay mats and baskets. This campaign takes 12 motifs, grouped as fauna, flora, human and abstract, and brings them back through motion design, AR posters and interactive motion tracking.</p></header><div class="g" data-p="kelarai"></div></section>
 
 <style>
 #weave{background:var(--ye);color:#121016;display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:28px clamp(24px,5vw,80px);align-items:center}
@@ -135,7 +150,7 @@ nav a:not(:first-child){position:relative}nav a:not(:first-child)::before{conten
 #cloth{width:100%;aspect-ratio:16/10;display:block;border-radius:6px;background:#121016}
 @media(max-width:680px){#weave{grid-template-columns:minmax(0,1fr)}#cloth{order:-1}#weave>div:first-child{order:-2}}
 </style>
-<section id="weave"><div><h2 class="big">Weave your own.</h2><p>Tap the squares. Your corner is mirrored four ways and repeated into cloth. Then hang it on the 3D wall with the rest of the work.</p></div>
+<section id="weave"><div><h2 class="big">Weave <em>your own.</em></h2><p>Tap the squares. Your corner is mirrored four ways and repeated into cloth. Then hang it on the 3D wall with the rest of the work.</p></div>
 <div><div id="cells" role="group" aria-label="Motif corner, 6 by 6 squares"></div><div id="tools"><div id="pal" role="group" aria-label="Colours"></div><button class="btn" id="hang">Hang it on the wall</button><button class="btn l" id="shuf">Shuffle</button><button class="btn l" id="clr">Clear</button></div></div>
 <canvas id="cloth" width="1200" height="750" role="img" aria-label="Your motif repeated as woven cloth"></canvas></section>
 
@@ -145,10 +160,10 @@ nav a:not(:first-child){position:relative}nav a:not(:first-child)::before{conten
 .film{flex:1 1 0;transition:flex-grow .65s cubic-bezier(.2,.8,.2,1)}.film.main{flex-grow:2}
 .film [data-film]{display:block;width:100%;padding:0;border:0;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#0003;cursor:pointer}
 .film h3{margin-top:12px;font-size:17px;line-height:1.3;letter-spacing:-.01em}
-.cuts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.cuts .btn{font-size:15px;min-height:44px;padding:0 15px;border-radius:12px}
+.cuts{display:flex;flex-wrap:wrap;gap:6px;margin:12px -4px 0}.cuts .btn{font-size:15px;padding:0 14px}.cuts .btn:not([aria-current],:hover)::before{opacity:0}
 @media(max-width:760px){#duo{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;min-height:0}}
 </style>
-<section class="pj" id="bcoffee"><header><a class="tag" href="#contents" aria-label="Design, back to table of contents">Design</a><h2 class="fat">B Coffee</h2><b>Brand identity, campaign, booth and TVC, 2024</b><p>A coffee brand built around one line: just sip and smile. The logo pours a cup inside the letter B, and its winding pattern runs across cups, merchandise, a food truck, billboards and a TV commercial.</p></header>
+<section class="pj" id="bcoffee"><header><a class="tag" href="#contents" aria-label="Design, back to table of contents">Design</a><h2 class="mix">B <em>Coffee</em></h2><b>Brand identity, campaign, booth and TVC, 2024</b><p>A coffee brand built around one line: just sip and smile. The logo pours a cup inside the letter B, and its winding pattern runs across cups, merchandise, a food truck, billboards and a TV commercial.</p></header>
 <div id="duo">
 <div class="film main"><div class="loop"><button data-film="bcoffee-tvc" data-at="0" aria-label="Play B Coffee TV commercial"><video muted loop playsinline preload="none" poster="img/v-bcoffee-tvc.jpg" src="vid/bcoffee-tvc-loop.mp4"></video></button><button class="hold" aria-label="Pause the loop"></button></div><h3>TV commercial, tap to watch with sound</h3><div class="cuts" role="group" aria-label="Scenes, TV commercial"><button class="btn" data-t="0">Storefront</button><button class="btn" data-t="11.75">At the table</button><button class="btn" data-t="20.3">First sip</button><button class="btn" data-t="24.85">Sip and smile</button><button class="btn" data-t="28.6">Cheers</button></div></div>
 <div class="film"><div class="loop"><button data-film="bcoffee-booth" data-at="0" aria-label="Play B Coffee 3D booth film"><video muted loop playsinline preload="none" poster="img/v-bcoffee-booth.jpg" src="vid/bcoffee-booth-loop.mp4"></video></button><button class="hold" aria-label="Pause the loop"></button></div><h3>3D booth film, tap to watch with sound</h3><div class="cuts" role="group" aria-label="Scenes, 3D booth film"><button class="btn" data-t="0">Outside</button><button class="btn" data-t="5.65">Seating</button><button class="btn" data-t="10.82">Counter</button><button class="btn" data-t="16.4">Menu</button><button class="btn" data-t="19.2">Coffee machine</button></div></div></div><div class="g" data-p="bcoffee"></div></section>
@@ -166,10 +181,10 @@ nav a:not(:first-child){position:relative}nav a:not(:first-child)::before{conten
 #ctl{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center;margin:16px 0 clamp(32px,4vw,56px)}#ctl p{flex:1 1 220px;font-weight:500}
 @media(max-width:680px){#show{--h:min(112vw,64svh)}#ctl p{flex-basis:100%}}
 </style>
-<section class="pj" id="snickers"><header><a class="tag" href="#contents" aria-label="Design, back to table of contents">Design</a><h2 class="fat">Snickers</h2><b>Poster advertising</b><p>“Perfect in anytime.” Six posters that put the bar in the middle of a real moment: on the road, at the table, between rides. Spin the show, or switch off the lights and look around with a headlight.</p></header>
+<section class="pj" id="snickers"><header><a class="tag" href="#contents" aria-label="Design, back to table of contents">Design</a><h2 class="mix"><em>Snickers</em></h2><b>Poster advertising</b><p>“Perfect in anytime.” Six posters that put the bar in the middle of a real moment: on the road, at the table, between rides. Spin the show, or switch off the lights and look around with a headlight.</p></header>
 <div id="show" role="group" tabindex="0" aria-label="Six Snickers posters. Left and right arrows spin them, Enter enlarges the front one."><div id="amb"></div><div id="deck"></div><div id="beam"></div></div>
 <div id="ctl"><p id="snn" aria-live="polite"></p><button class="btn" id="light" aria-pressed="false">Lights off</button><button class="btn" id="snp">Previous</button><button class="btn" id="snx">Next</button></div><div class="g" data-p="snickers"></div></section>
-<section class="pj" id="chowkit"><header><a class="tag" href="#contents" aria-label="Design, back to table of contents">Design</a><h2 class="fat">Chow Kit</h2><b>Street photography and photobook design</b><p>Streets of Chow Kit: three days on foot from Silver Fox Café on Jalan Doraisamy to Kooky Plate on Jalan Ah Shak, shot on a Sony A6500 and an iPhone 11 Pro, then designed as a photobook.</p></header>
+<section class="pj" id="chowkit"><header><a class="tag" href="#contents" aria-label="Design, back to table of contents">Design</a><h2 class="mix">Chow <em>Kit</em></h2><b>Street photography and photobook design</b><p>Streets of Chow Kit: three days on foot from Silver Fox Café on Jalan Doraisamy to Kooky Plate on Jalan Ah Shak, shot on a Sony A6500 and an iPhone 11 Pro, then designed as a photobook.</p></header>
 <div id="shoot"><h3>Your turn. Take six shots of Chow Kit.</h3><p>Pick a street and frame it. With a mouse, click to shoot. On a phone, drag the viewfinder, then press “Take a shot”.</p>
 <div id="scene" tabindex="0" role="application" aria-label="Viewfinder. Arrow keys move it, Enter takes a shot."><img id="wide" alt="" draggable="false"><div id="lens"><img id="near" alt="" draggable="false"></div></div>
 <div id="cam"><div id="streets" role="group" aria-label="Streets"></div><button class="btn" id="snap">Take a shot</button><button class="btn" id="newroll" hidden>New roll</button></div><ol id="roll" aria-label="Your shots"></ol><p id="rolln" aria-live="polite"></p></div>
@@ -181,7 +196,8 @@ nav a:not(:first-child){position:relative}nav a:not(:first-child)::before{conten
 #kiosk::after{content:"";position:absolute;inset:auto 0 0;height:22%;background:linear-gradient(#0000,#000);pointer-events:none}
 #kbar{position:absolute;z-index:1;inset:auto var(--pad) 18px;display:flex;gap:12px;align-items:center;justify-content:space-between}#kbar p{font-weight:500;transition:opacity .4s}
 </style>
-<section class="pj" id="sonic"><header><a class="tag" href="#contents" aria-label="Motion, back to table of contents">Motion</a><h2 class="fat">SonicBlend</h2><b>3D product design and animation, 2025</b><p>A portable speaker and wireless power bank in one, modelled in Blender in four colourways, then taken from a hand-drawn storyboard to an animated launch film and kiosk.</p></header>
+<section class="chap" id="moving"><p class="run"><span>Faez’s <em>Selected</em> Work</span><span>2026</span></p><div><p class="kind it">type of work:</p><h2 class="mix"><span>Motion</span><em class="tf">Design</em><span class="ln"></span><button class="no" aria-label="Chapter 2"><span>0</span><span>2</span></button></h2></div></section>
+<section class="pj" id="sonic"><header><a class="tag" href="#contents" aria-label="Motion, back to table of contents">Motion</a><h2 class="mix">Sonic<em>Blend</em></h2><b>3D product design and animation, 2025</b><p>A portable speaker and wireless power bank in one, modelled in Blender in four colourways, then taken from a hand-drawn storyboard to an animated launch film and kiosk.</p></header>
 <div id="kiosk" role="img" tabindex="0" aria-label="SonicBlend kiosk in 3D. Drag or use the left and right arrow keys to turn it."><canvas id="kcv"></canvas><div id="kbar"><p id="khint">Drag to walk around the kiosk</p><button class="btn" id="kauto">Stop turning</button></div></div><div class="g" data-p="sonic"></div></section>
 <style>
 #proton{background:#eceaf6}
@@ -203,9 +219,10 @@ nav a:not(:first-child){position:relative}nav a:not(:first-child)::before{conten
 </style>
 
 <dialog id="tv" aria-label="Video player"><video id="tvv" controls playsinline></video><div><p id="tvc"></p><button class="btn" id="tvp">Previous</button><button class="btn" id="tvn">Next</button><button class="btn" id="tvx">Close</button></div></dialog>
-<section class="pj" id="motion"><header><a class="tag" href="#contents" aria-label="Motion, back to table of contents">Motion</a><h2 class="fat">In motion</h2><b>3D, promotional video and campaign motion graphics</b><p>A night-time petrol station in low poly, a promotional film for Apple Watch, and animated end cards and banners for Proton campaigns.</p></header><div class="g" data-p="motion"></div>
+<section class="pj" id="motion"><header><a class="tag" href="#contents" aria-label="Motion, back to table of contents">Motion</a><h2 class="mix">In <em>motion</em></h2><b>3D, promotional video and campaign motion graphics</b><p>A night-time petrol station in low poly, a promotional film for Apple Watch, and animated end cards and banners for Proton campaigns.</p></header><div class="g" data-p="motion"></div>
 <div class="g deals"><figure style="--a:9/16"><div class="loop"><button data-film="end-saga-loop" data-at="0" aria-label="Play All-New Saga, June deals end card"><video muted loop playsinline preload="none" poster="img/v-end-saga.jpg" src="vid/end-saga-loop.mp4"></video></button><button class="hold" aria-label="Pause the loop"></button></div><figcaption>All-New Saga, June deals end card, tap to enlarge</figcaption></figure><figure style="--a:9/16"><div class="loop"><button data-film="end-x50-loop" data-at="0" aria-label="Play All-New X50, July deals end card"><video muted loop playsinline preload="none" poster="img/v-end-x50.jpg" src="vid/end-x50-loop.mp4"></video></button><button class="hold" aria-label="Pause the loop"></button></div><figcaption>All-New X50, July deals end card, tap to enlarge</figcaption></figure><div><figure style="--a:1080/408"><div class="loop"><button data-film="banner-s70-loop" data-at="0" aria-label="Play Proton S70, Gemilang banner"><video muted loop playsinline preload="none" poster="img/v-banner-s70.jpg" src="vid/banner-s70-loop.mp4"></video></button><button class="hold" aria-label="Pause the loop"></button></div><figcaption>Proton S70, Gemilang banner, tap to enlarge</figcaption></figure><figure style="--a:1080/408"><div class="loop"><button data-film="banner-x90-loop" data-at="0" aria-label="Play Proton X90, Wonders of the Malaysian Spirit banner"><video muted loop playsinline preload="none" poster="img/v-banner-x90.jpg" src="vid/banner-x90-loop.mp4"></video></button><button class="hold" aria-label="Pause the loop"></button></div><figcaption>Proton X90, Wonders of the Malaysian Spirit banner, tap to enlarge</figcaption></figure></div></div></section>
-<section class="pj" id="proton"><header><a class="tag" href="#contents" aria-label="Editing, back to table of contents">Editing</a><h2 class="fat">Proton</h2><b>30+ social media videos</b><p>I’ve made more than 30 videos for Proton, from clean feature spots to skits. Here are six of them, for the All-New Saga, All-New X50 and X90. Tap one to watch it with sound.</p></header><ul id="reel">
+<section class="chap" id="editing"><p class="run"><span>Faez’s <em>Selected</em> Work</span><span>2026</span></p><div><p class="kind it">type of work:</p><h2 class="mix"><span>Video</span><em class="tf">Editing</em><span class="ln"></span><button class="no" aria-label="Chapter 3"><span>0</span><span>3</span></button></h2></div></section>
+<section class="pj" id="proton"><header><a class="tag" href="#contents" aria-label="Editing, back to table of contents">Editing</a><h2 class="mix"><em>Proton</em></h2><b>30+ social media videos</b><p>I’ve made more than 30 videos for Proton, from clean feature spots to skits. Here are six of them, for the All-New Saga, All-New X50 and X90. Tap one to watch it with sound.</p></header><ul id="reel">
 <li><div class="loop"><button data-v="proton-saga" aria-label="Play All-New Saga, Intelligence that thrills"><video muted loop playsinline preload="none" poster="img/v-proton-saga.jpg" src="vid/proton-saga-loop.mp4"></video></button><button class="hold" aria-label="Pause the loop"></button></div><h3>All-New Saga</h3><p>Intelligence that thrills</p></li>
 <li><div class="loop"><button data-v="saga-beauty" aria-label="Play All-New Saga, Beauty shots"><video muted loop playsinline preload="none" poster="img/v-saga-beauty.jpg" src="vid/saga-beauty-loop.mp4"></video></button><button class="hold" aria-label="Pause the loop"></button></div><h3>All-New Saga</h3><p>Beauty shots</p></li>
 <li><div class="loop"><button data-v="x50-june" aria-label="Play All-New X50, The football skit"><video muted loop playsinline preload="none" poster="img/v-x50-june.jpg" src="vid/x50-june-loop.mp4"></video></button><button class="hold" aria-label="Pause the loop"></button></div><h3>All-New X50</h3><p>The football skit</p></li>
@@ -217,15 +234,15 @@ nav a:not(:first-child){position:relative}nav a:not(:first-child)::before{conten
 #prudential{background:#d8001d;color:#fff}
 :is(#prudential,#kfc) .film{width:min(100%,calc((100svh - 130px)*.5625),440px);margin-inline:auto}:is(#prudential,#kfc) [data-film]{aspect-ratio:9/16;border-radius:14px}:is(#prudential,#kfc) .film h3{text-align:center}
 </style>
-<section class="pj" id="prudential"><header><a class="tag" href="#contents" aria-label="Editing, back to table of contents">Editing</a><h2 class="fat">Prudential</h2><b>Vertical social video, 2026</b><p>A “would you rather” street interview for Prudential Malaysia’s The Xtra Mile 2.0 campaign, which ran from 1 October to 30 November 2026.</p></header>
+<section class="pj" id="prudential"><header><a class="tag" href="#contents" aria-label="Editing, back to table of contents">Editing</a><h2 class="mix"><em>Prudential</em></h2><b>Vertical social video, 2026</b><p>A “would you rather” street interview for Prudential Malaysia’s The Xtra Mile 2.0 campaign, which ran from 1 October to 30 November 2026.</p></header>
 <div><div class="film main"><div class="loop"><button data-film="prudential" data-at="0" aria-label="Play Prudential, would you rather"><video muted loop playsinline preload="none" poster="img/v-prudential.jpg" src="vid/prudential-loop.mp4"></video></button><button class="hold" aria-label="Pause the loop"></button></div><h3>Tap to watch with sound</h3></div>
 </div></section>
 <style>
 #kfc{background:#a9c6e8;color:#121016}
 </style>
-<section class="pj" id="kfc"><header><a class="tag" href="#contents" aria-label="Editing, back to table of contents">Editing</a><h2 class="fat">KFC</h2><b>Vertical event video, 2026</b><p>A recap of the KFC booth at Astro Home of Kids, where children met Chicky, made keychains and pinned their dreams to a wall.</p></header>
+<section class="pj" id="kfc"><header><a class="tag" href="#contents" aria-label="Editing, back to table of contents">Editing</a><h2 class="mix"><em>KFC</em></h2><b>Vertical event video, 2026</b><p>A recap of the KFC booth at Astro Home of Kids, where children met Chicky, made keychains and pinned their dreams to a wall.</p></header>
 <div class="film main"><div class="loop"><button data-film="kfc" data-at="0" aria-label="Play KFC at Astro Home of Kids"><video muted loop playsinline preload="none" poster="img/v-kfc.jpg" src="vid/kfc-loop.mp4"></video></button><button class="hold" aria-label="Pause the loop"></button></div><h3>Tap to watch with sound</h3></div></section>
-<section class="pj" id="hausboom"><header><a class="tag" href="#contents" aria-label="Editing, back to table of contents">Editing</a><h2 class="fat">Hausboom</h2><b>Promotional video</b><p>Three friends are stuck on their work until one of them pulls a can of Hausboom out of his bag. Pick a scene, or tap the video to watch it with sound.</p></header><div class="film main solo"><div class="loop"><button data-film="hausboom" data-at="0" aria-label="Play Hausboom promotional video"><video muted loop playsinline preload="none" poster="img/v-hausboom.jpg" src="vid/hausboom-loop.mp4"></video></button><button class="hold" aria-label="Pause the loop"></button></div><h3>Promotional video, tap to watch with sound</h3><div class="cuts" role="group" aria-label="Scenes, Hausboom promotional video"><button class="btn" data-t="0">Stuck at work</button><button class="btn" data-t="8.8">In the bag</button><button class="btn" data-t="12.8">Sharing cans</button><button class="btn" data-t="17">Open and sip</button><button class="btn" data-t="20.8">The kick</button><button class="btn" data-t="23.7">Full of energy</button><button class="btn" data-t="27.5">The cans</button></div></div></section>
+<section class="pj" id="hausboom"><header><a class="tag" href="#contents" aria-label="Editing, back to table of contents">Editing</a><h2 class="mix"><em>Hausboom</em></h2><b>Promotional video</b><p>Three friends are stuck on their work until one of them pulls a can of Hausboom out of his bag. Pick a scene, or tap the video to watch it with sound.</p></header><div class="film main solo"><div class="loop"><button data-film="hausboom" data-at="0" aria-label="Play Hausboom promotional video"><video muted loop playsinline preload="none" poster="img/v-hausboom.jpg" src="vid/hausboom-loop.mp4"></video></button><button class="hold" aria-label="Pause the loop"></button></div><h3>Promotional video, tap to watch with sound</h3><div class="cuts" role="group" aria-label="Scenes, Hausboom promotional video"><button class="btn" data-t="0">Stuck at work</button><button class="btn" data-t="8.8">In the bag</button><button class="btn" data-t="12.8">Sharing cans</button><button class="btn" data-t="17">Open and sip</button><button class="btn" data-t="20.8">The kick</button><button class="btn" data-t="23.7">Full of energy</button><button class="btn" data-t="27.5">The cans</button></div></div></section>
 <style>
 #chowkit{background:#e4e5e3;color:#121016}
 #pages{display:flex;gap:clamp(10px,1.6vw,22px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}#pages::-webkit-scrollbar{display:none}
@@ -260,21 +277,21 @@ nav a:not(:first-child){position:relative}nav a:not(:first-child)::before{conten
 #path li.win{background:var(--in);color:#fff;border:0;border-radius:8px;padding:22px}#path .win+li{border-top:0}#path .win :is(span,p){color:#fff}
 @media(max-width:680px){#path>div{grid-template-columns:minmax(0,1fr)}#path h2{position:static}#path li{grid-template-columns:minmax(0,1fr)}#path li p{grid-column:1}}
 #hello{background:var(--in);color:#fff;min-height:80svh;display:flex;flex-direction:column;justify-content:space-between;gap:48px;padding-bottom:28px;background-image:linear-gradient(#ffffff38 1px,#0000 1px),linear-gradient(90deg,#ffffff38 1px,#0000 1px);background-size:clamp(90px,10vw,150px) clamp(54px,6vw,88px)}
-#hello .fat{color:var(--ye)}#hello p{font-size:clamp(18px,1.7vw,23px);max-width:32em;margin:20px 0 28px}
-#hello .btn{margin:0 10px 10px 0}#hello .btn .ic{width:22px;height:22px;fill:currentColor;stroke:none}#hello .btn:is(:hover,:focus-visible) .ic{transform:none}
-.again{display:flex;flex-wrap:wrap;gap:8px;padding-right:64px}#hello .again .btn{margin:0}.again .btn:is(:hover,:focus-visible) svg{transform:translateY(-4px)}
+#hello .mix{color:var(--ye)}#hello p{font-size:clamp(18px,1.7vw,23px);max-width:32em;margin:20px 0 28px}
+#hello .btn{margin:4px 18px 14px 4px}#hello .btn .ic{width:22px;height:22px;fill:currentColor;stroke:none}#hello .btn:is(:hover,:focus-visible) .ic{transform:none}
+.again{display:flex;flex-wrap:wrap;gap:14px 20px;padding-right:64px}#hello .again .btn{margin:4px}.again .btn:is(:hover,:focus-visible) svg{transform:translateY(-4px)}
 </style>
-<section id="path"><div><h2 class="big">How I got here</h2><ol>
+<section id="path"><div><h2 class="big">How I <em>got here</em></h2><ol>
 <li class="win"><span>2026</span><h3>Best Technical Execution, Mograph Luminar</h3><p>Awarded at the final year project exhibition for technical performance and execution in motion graphics.</p></li>
 <li><span>2025</span><h3>Immerse KL, with MDEC</h3><p>Selected and invited by Malaysia Digital Economy Corporation. A group project on Awang Batil, using hologram visuals to tell a cultural story to the public.</p></li>
 <li><span>2024</span><h3>Muzium Negara × UiTM</h3><p>Contributed to a promotional video on Dizi, showing Malaysia’s traditional music heritage.</p></li>
 <li><span>2024</span><h3>Perlis Pi Digital Exhibition</h3><p>Team project on Awang Batil, helping develop engaging concepts.</p></li>
 </ol>
-</div><div><h2 class="big">Experience</h2><ol class="edu">
-<li><span>2026 to 2027</span><h3>Naga DDB Tribal</h3><p>9-month internship, April 2026 to January 2027.</p></li></ol></div><div><h2 class="big">Education</h2><ol class="edu">
+</div><div><h2 class="big"><em>Experience</em></h2><ol class="edu">
+<li><span>2026 to 2027</span><h3>Naga DDB Tribal</h3><p>9-month internship, April 2026 to January 2027.</p></li></ol></div><div><h2 class="big"><em>Education</em></h2><ol class="edu">
 <li><span>2024 to 2027</span><h3>Bachelor of Creative Motion Design (Hons.)</h3><p>Universiti Teknologi MARA (UiTM), Puncak Alam, Selangor. CGPA 3.65.</p></li>
 <li><span>2021 to 2024</span><h3>Diploma in Art &amp; Design (Graphic Design &amp; Digital Media)</h3><p>Universiti Teknologi MARA (UiTM), Seri Iskandar, Perak. CGPA 3.43.</p></li></ol></div></section>
-<section id="hello"><div><h2 class="fat">Say hello</h2><p>I’m available for hire. If you have a brand, a poster or a film in mind, send me an email or a WhatsApp.</p><a class="btn" id="mail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=faezrizal29@gmail.com&amp;su=Hello%20Faez" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 512 512" aria-hidden="true"><path d="M64 112c-8.8 0-16 7.2-16 16v22.1L220.5 291.7c20.7 17 50.4 17 71.1 0L464 150.1V128c0-8.8-7.2-16-16-16H64zM48 212.2V384c0 8.8 7.2 16 16 16H448c8.8 0 16-7.2 16-16V212.2L322 328.8c-38.4 31.5-93.7 31.5-132 0L48 212.2zM0 128C0 92.7 28.7 64 64 64H448c35.3 0 64 28.7 64 64V384c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V128z"/></svg><span>Email me</span></a><a class="btn" href="https://wa.me/601161835484?text=Hi%20Faez%2C%20I%20saw%20your%20portfolio." target="_blank" rel="noopener" aria-label="WhatsApp Faez"><svg class="ic" viewBox="0 0 448 512" aria-hidden="true"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg><span>WhatsApp</span></a></div><footer><div class="again" role="navigation" aria-label="See the work again"><a class="btn" href="#kelarai">Design</a><a class="btn" href="#sonic">Motion</a><a class="btn" href="#proton">Editing</a><a class="btn" href="#hero">Back to top<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 15V2M3 7l5-5 5 5"/></svg></a></div></footer></section>
+<section id="hello"><div><h2 class="mix">Say <em>hello</em></h2><p>I’m available for hire. If you have a brand, a poster or a film in mind, send me an email or a WhatsApp.</p><a class="btn" id="mail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=faezrizal29@gmail.com&amp;su=Hello%20Faez" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 512 512" aria-hidden="true"><path d="M64 112c-8.8 0-16 7.2-16 16v22.1L220.5 291.7c20.7 17 50.4 17 71.1 0L464 150.1V128c0-8.8-7.2-16-16-16H64zM48 212.2V384c0 8.8 7.2 16 16 16H448c8.8 0 16-7.2 16-16V212.2L322 328.8c-38.4 31.5-93.7 31.5-132 0L48 212.2zM0 128C0 92.7 28.7 64 64 64H448c35.3 0 64 28.7 64 64V384c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V128z"/></svg><span>Email me</span></a><a class="btn" href="https://wa.me/601161835484?text=Hi%20Faez%2C%20I%20saw%20your%20portfolio." target="_blank" rel="noopener" aria-label="WhatsApp Faez"><svg class="ic" viewBox="0 0 448 512" aria-hidden="true"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg><span>WhatsApp</span></a></div><footer><div class="again" role="navigation" aria-label="See the work again"><a class="btn" href="#design">Design</a><a class="btn" href="#moving">Motion</a><a class="btn" href="#editing">Editing</a><a class="btn" href="#hero">Back to top<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 15V2M3 7l5-5 5 5"/></svg></a></div></footer></section>
 
 <style>
 #box{border:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;background:#0b0a10f5;color:#fff}
@@ -506,6 +523,18 @@ requestAnimationFrame(tick);
 // "Email me" opens a new Gmail message (mailto links are blocked on this host) and also copies the address, for people who use another mail app
 {const b=document.getElementById('mail'),m=b.querySelector('span');b.addEventListener('click',()=>{try{navigator.clipboard.writeText('faezrizal29@gmail.com').then(()=>{m.textContent='Email address copied';setTimeout(()=>m.textContent='Email me',5000)}).catch(()=>{})}catch{}})}
 // Table of contents
+// A working transform box, as in Illustrator. Let go and it springs back.
+const tf=(el,start,tap)=>{const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;el.classList.add('tf');
+ [[0,0],[.5,0],[1,0],[0,.5],[1,.5],[0,1],[.5,1],[1,1],[1,.5,'r']].forEach(([u,w,c])=>{const h=document.createElement('i');h.style.cssText=`--u:${u};--w:${w};cursor:${c?'grab':u==.5?'ns-resize':w==.5?'ew-resize':u==w?'nwse-resize':'nesw-resize'}`;h.className=c||'';h.dataset.u=u;h.dataset.w=w;h.setAttribute('aria-hidden','true');el.append(h)});
+ let id=null,x,y,cx,cy,mv,h;
+ el.addEventListener('pointerdown',e=>{if(e.button)return;id=e.pointerId;x=e.clientX;y=e.clientY;mv=false;h=e.target.closest('.tf>i');if(h||e.pointerType=='mouse')el.setPointerCapture(id);const r=el.getBoundingClientRect();cx=r.left+r.width/2;cy=r.top+r.height/2});
+ el.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;const a=e.clientX-x,b=e.clientY-y;if(!mv&&Math.hypot(a,b)<(h?3:7))return;if(!mv){mv=true;el.setPointerCapture(id);el.classList.add('held');start&&start()}
+  if(!h)el.style.transform=`translate(${a}px,${b}px)`;
+  else if(h.className=='r')el.style.transform=`rotate(${Math.atan2(e.clientY-cy,e.clientX-cx)-Math.atan2(y-cy,x-cx)}rad)`;
+  else{const k=(v,o,c)=>Math.max(.25,Math.min(3,(v-c)/((o-c)||1))),X=k(e.clientX,x,cx),Y=k(e.clientY,y,cy),u=h.dataset.u,w=h.dataset.w;el.style.transform=u==.5?`scaleY(${Y})`:w==.5?`scaleX(${X})`:`scale(${Math.max(.25,Math.min(3,Math.hypot(e.clientX-cx,e.clientY-cy)/Math.hypot(x-cx,y-cy)))})`}});
+ const end=()=>{if(id===null)return;id=null;if(!mv)return;el.classList.remove('held');const from=el.style.transform;el.style.transform='';if(!calm)el.animate([{transform:from},{transform:'none'}],{duration:620,easing:'cubic-bezier(.2,1.7,.35,1)'});setTimeout(()=>mv=false)};
+ el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);el.addEventListener('dragstart',e=>e.preventDefault());
+ el.addEventListener('click',e=>{if(mv){e.preventDefault();mv=false}else tap&&tap(e)})};
 {const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,toc=$('toc'),fr=$('frame'),obj=$('obj'),spot=$('spot');
 // chapter: [what it is, picture, width / height, loop]
 const C={kelarai:['Malay motifs, AR posters and film','v-kel-mat',16/9,'kel-mat'],bcoffee:['Brand identity, campaign and TV commercial','v-bcoffee-tvc',16/9,'bcoffee-tvc'],snickers:['Six posters','sn-1-s',.7071],chowkit:['Street photography and photobook','ck-skyline',0],sonic:['3D product and launch animation','v-kiosk',16/9,'kiosk'],motion:['Low-poly 3D, promo film and Proton motion graphics','v-apple-watch',16/9,'apple-watch'],proton:['More than 30 social media videos','v-proton-saga',9/16,'proton-saga'],prudential:['Street interview for social','v-prudential',9/16,'prudential'],kfc:['Event video for social','v-kfc',9/16,'kfc'],hausboom:['Promotional video','v-hausboom',16/9,'hausboom']};
@@ -517,7 +546,6 @@ const size=()=>{const a=shown&&C[shown][2]||1.5,h=Math.min(spot.clientHeight-12,
 const media=k=>{const[,p,,v]=C[k];if(!made[k]){const m=document.createElement('div'),e=new Image();m.className='m';e.alt='';e.onload=()=>{if(!C[k][2]){C[k][2]=e.naturalWidth/e.naturalHeight;size()}};e.src=`img/${p}.jpg`;m.append(e);
   if(v&&!calm){const f=m.f=document.createElement('video');f.muted=f.loop=f.playsInline=true;f.preload='none';f.src=`vid/${v}-loop.mp4`;f.addEventListener('playing',()=>f.classList.add('on'));m.append(f)}obj.prepend(m);made[k]=m}
  shown=k;for(const j in made){const m=made[j];m.classList.toggle('show',j==k);if(m.f)j==k&&seen?m.f.play().catch(()=>{}):m.f.pause()}size()};
-items.forEach(a=>{const i=new Image();i.alt='';i.loading='lazy';i.draggable=false;i.src=`img/${C[key(a)][1]}.jpg`;a.prepend(i)});
 const words=(t,s)=>{$('sayt').innerHTML=`<strong>${t}</strong>${s}`};
 const pick=a=>{if(a==cur)return;cur&&cur.classList.remove('now');cur=a;a.classList.add('now');clearInterval(tick);const li=a.closest('li'),box=a.closest('#toc>div'),t=a.textContent;
  toc.classList.toggle('pick',!li);[...toc.children].forEach(d=>d.classList.toggle('in',d==box||d==fr));place();
@@ -528,36 +556,25 @@ pick(items[0]);
 // Until someone touches it, the frame tours every project once
 const tour=setInterval(()=>{if(!auto)return clearInterval(tour);if(!seen)return;n++;pick(items[n%items.length]);if(n==items.length)auto=false},2000);
 const mine=()=>{auto=false};
-// Everything can be pulled around and springs back
-const pull=(el,follow,tap)=>{let id=null,x,y,mv;const set=(a,b)=>{el.style.transform=a||b?`translate(${a}px,${b}px) rotate(${a/40}deg)`:'';follow&&follow()};
- el.addEventListener('pointerdown',e=>{if(e.button)return;id=e.pointerId;x=e.clientX;y=e.clientY;mv=false;mine()});
- el.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;const a=e.clientX-x,b=e.clientY-y;if(!mv&&Math.hypot(a,b)<7)return;if(!mv){mv=true;el.setPointerCapture(id);el.classList.add('held');fr.classList.toggle('held',!!follow);follow&&pick(el)}set(a,b)});
- const end=e=>{if(id===null)return;id=null;if(!mv)return;el.classList.remove('held');fr.classList.remove('held');const from=el.style.transform;el.style.transform='';if(!calm)el.animate([{transform:from},{transform:'none'}],{duration:480,easing:'cubic-bezier(.2,1.6,.35,1)'});follow&&(calm?place():place2());setTimeout(()=>mv=false)};
- el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);el.addEventListener('dragstart',e=>e.preventDefault());
- el.addEventListener('click',e=>{if(mv){e.preventDefault();mv=false}else tap&&tap(e)})};
-// after a pull, aim at the resting spot rather than the moving one
-const place2=()=>{const f=cur;let x=f.offsetLeft,y=f.offsetTop,p=f.offsetParent;while(p&&p!=toc){x+=p.offsetLeft;y+=p.offsetTop;p=p.offsetParent}fr.style.transform=`translate(${x}px,${y}px)`};
 let touch=false;
 links.forEach(a=>{let was;a.addEventListener('pointerdown',e=>{touch=e.pointerType!='mouse';was=cur==a&&!auto},true);
  a.addEventListener('pointerenter',e=>{if(e.pointerType=='mouse'&&!e.buttons){mine();pick(a)}});a.addEventListener('focus',()=>{if(a.matches(':focus-visible')){mine();pick(a)}});
  // On a touch screen the first tap chooses, the second opens
- pull(a,place,e=>{if(touch&&!was&&e.detail){e.preventDefault();pick(a)}touch=false})});
+ if(!a.closest('li')){a.addEventListener('click',e=>{mine();if(touch&&!was&&e.detail){e.preventDefault();pick(a)}touch=false});return}
+ tf(a,()=>{mine();pick(a)},e=>{mine();if(touch&&!was&&e.detail){e.preventDefault();pick(a)}touch=false})});
 // Swipe the preview to go to the next or previous project
-pull(obj);{let x0=0;obj.addEventListener('pointerdown',e=>x0=e.clientX);obj.addEventListener('pointerup',e=>{const d=e.clientX-x0;if(Math.abs(d)<50)return;const i=Math.max(0,items.findIndex(a=>key(a)==shown));pick(items[(i+(d<0?1:-1)+items.length)%items.length])})}
-spot.addEventListener('pointermove',e=>{if(e.pointerType!='mouse'||calm||e.buttons)return;const r=spot.getBoundingClientRect();obj.style.transform=`rotateY(${((e.clientX-r.left)/r.width-.5)*16}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*12}deg)`});
-spot.addEventListener('pointerleave',()=>{if(!obj.classList.contains('held'))obj.style.transform=''});
+tf(obj,mine);{let x0=0,ok;obj.addEventListener('pointerdown',e=>{x0=e.clientX;ok=e.target.tagName!='I'});obj.addEventListener('pointerup',e=>{const d=e.clientX-x0;if(!ok||Math.abs(d)<50)return;const i=Math.max(0,items.findIndex(a=>key(a)==shown));pick(items[(i+(d<0?1:-1)+items.length)%items.length])})}
+document.querySelectorAll('.chap .tf').forEach(e=>tf(e));
+const chapIO=new IntersectionObserver(E=>E.forEach(e=>{e.target.classList.toggle('on',e.isIntersecting);const b=e.target.querySelector('.tf');clearTimeout(b.t);if(e.isIntersecting)b.t=setTimeout(()=>b.classList.add('now'),900);else b.classList.remove('now')}),{threshold:.45});document.querySelectorAll('.chap').forEach(c=>chapIO.observe(c));
+document.querySelectorAll('.no,#mark').forEach(b=>b.onclick=()=>b.classList.toggle('sp'));
 new IntersectionObserver(([e])=>{seen=e.isIntersecting;media(shown)},{threshold:.25}).observe($('contents'));
 new ResizeObserver(()=>{place();size()}).observe(toc);document.fonts&&document.fonts.ready.then(place)}
 
-{const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,B='.btn,.tag,#toc li a';
+{const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,B='.btn,.tag';
 // Buttons lean towards the cursor; a tap fills them for a moment
 document.addEventListener('pointerover',e=>{const b=e.target.closest&&e.target.closest(B);if(!b||calm||e.pointerType!='mouse'||b._m)return;b._m=1;
  b.addEventListener('pointermove',e=>{if(e.buttons)return;const r=b.getBoundingClientRect();b.style.setProperty('--mx',((e.clientX-r.left)/r.width-.5)*10+'px');b.style.setProperty('--my',((e.clientY-r.top)/r.height-.5)*8+'px')});
  b.addEventListener('pointerleave',()=>{b.style.removeProperty('--mx');b.style.removeProperty('--my')})});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest(B);if(b){b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),420)}});
-
-const G={intro:'#4318cc1c',facts:'#8a63ff5c',kelarai:'#ffb52e3d',weave:'#ffffff80',bcoffee:'#3d4dff70',snickers:'#a35a1c5c',chowkit:'#ffffffb3',sonic:'#d9a6ff8c',motion:'#4318cc73',proton:'#ffffffd9',prudential:'#ff5a6b80',kfc:'#ffffff80',hausboom:'#4318cc73',path:'#4318cc14',hello:'#8a63ff73'};
-{const c=document.createElement('canvas'),x=c.getContext('2d');c.width=c.height=128;const d=x.createImageData(128,128);for(let i=0;i<d.data.length;i+=4){d.data[i]=d.data[i+1]=d.data[i+2]=Math.random()*255;d.data[i+3]=255}x.putImageData(d,0,0);document.documentElement.style.setProperty('--grain',`url(${c.toDataURL()})`)}
-const io=new IntersectionObserver(E=>E.forEach(e=>e.target.lastElementChild.classList.toggle('on',e.isIntersecting)));
-for(const k in G){const s=document.getElementById(k);if(!s)continue;const b=document.createElement('div');b.className='bgm';b.setAttribute('aria-hidden','true');b.style.setProperty('--g',G[k]);b.append(document.createElement('i'));s.append(b);io.observe(s)}}
+}
 </script></body></html>
