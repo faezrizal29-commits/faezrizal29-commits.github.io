@@ -454,15 +454,24 @@ R3.setPixelRatio(Math.min(devicePixelRatio||1,2));
 const scene=new THREE.Scene(),wall=new THREE.Group(),cam=new THREE.PerspectiveCamera(50,1,.1,80);scene.add(wall);
 const T=Math.PI*2;
 // The wall follows the table of contents: one picture per project, nothing cropped. image: [name, section, width / height]
-const TOP={'v-kel-logo':['Kelarai','kelarai',16/9],cup:['B Coffee','bcoffee',900/733],'sn-1-s':['Snickers','snickers',.707],'ck-skyline':['Chow Kit','chowkit',4/3],sonic:['SonicBlend','sonic',1184/662],shell:['In motion','motion',16/9],'v-proton-saga':['Proton','proton',9/16],'v-prudential':['Prudential','prudential',9/16],'v-kfc':['KFC','kfc',9/16],'v-hausboom':['Hausboom','hausboom',16/9]},name=TOP;
+const TOP={'v-kel-logo':['Kelarai','kelarai',16/9],'v-bcoffee-tvc':['B Coffee','bcoffee',16/9],'sn-1-s':['Snickers','snickers',.707],'ck-skyline':['Chow Kit','chowkit',4/3],'v-kiosk':['SonicBlend','sonic',16/9],shell:['In motion','motion',16/9],'v-proton-saga':['Proton','proton',9/16],'v-prudential':['Prudential','prudential',9/16],'v-kfc':['KFC','kfc',9/16],'v-hausboom':['Hausboom','hausboom',16/9]},name=TOP;
 // Columns from left to right: Design, Design, Motion, then three for Editing. [width, top edge, pictures from top to bottom]
-const COL=[[4.4,3.3,'v-kel-logo','cup'],[3.5,4.2,'sn-1-s','ck-skyline'],[4.4,2.9,'sonic','shell'],[3.1,3.9,'v-proton-saga'],[3.1,3.2,'v-prudential'],[3.1,4.1,'v-kfc','v-hausboom']];
+const COL=[[4.4,3.3,'v-kel-logo','v-bcoffee-tvc'],[3.5,4.2,'sn-1-s','ck-skyline'],[4.4,2.9,'v-kiosk','shell'],[3.1,3.9,'v-proton-saga'],[3.1,3.2,'v-prudential'],[3.1,4.1,'v-kfc','v-hausboom']];
 const R=9,GAP=.3,L=new THREE.TextureLoader(),tx={},geo={},ms=[],span=COL.reduce((n,c)=>n+c[0]+GAP,-GAP);
-const tex=f=>tx[f]||(tx[f]=L.load(`img/${f}.jpg`,t=>{t.anisotropy=R3.capabilities.getMaxAnisotropy();ms.forEach(m=>{if(m.userData.f==f){m.material.map=t;m.material.color.setScalar(1);m.material.needsUpdate=true}})}));
+const tex=f=>tx[f]||(tx[f]=L.load(`img/${f}.jpg`,t=>{t.anisotropy=R3.capabilities.getMaxAnisotropy();ms.forEach(m=>{if(m.userData.f==f&&tx[f]===t){m.material.map=t;m.material.color.setScalar(1);m.material.needsUpdate=true}})}));
 const shape=(w,h)=>geo[w+','+h]||(geo[w+','+h]=(()=>{const g=new THREE.PlaneGeometry(w,h,14,1),p=g.attributes.position;for(let i=0;i<p.count;i++){const t=p.getX(i)/R;p.setXYZ(i,R*Math.sin(t),p.getY(i),-R*Math.cos(t))}return g})());
 let left=-span/2;COL.forEach(([w,y,...fs])=>{const a=-(left+w/2)/R;left+=w+GAP;fs.forEach(f=>{const h=+(w/TOP[f][2]).toFixed(3),m=new THREE.Mesh(shape(w,h),new THREE.MeshBasicMaterial({color:0x5a35dd}));
   m.rotation.y=a;m.position.y=y-h/2;m.userData={f,a,w,h,y:y-h/2,d:0};wall.add(m);ms.push(m);y-=h+GAP})});
 ms.forEach(m=>tex(m.userData.f));
+// Projects with a film play a ten-second silent clip on the wall. Only the ones in view run; the picture stays until the clip is ready
+const LOOP=['kelarai','bcoffee','sonic','motion','proton','prudential','kfc','hausboom'],still=calm||(navigator.connection||{}).saveData;
+const clip=m=>{const v=document.createElement('video');v.muted=v.loop=v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.preload='auto';v.src=`vid/wall-${TOP[m.userData.f][1]}.mp4`;const t=new THREE.VideoTexture(v);
+  m.userData.v=v;m.userData.t=t;v.addEventListener('timeupdate',function go(){if(v.readyState<2||!v.videoWidth)return;v.removeEventListener('timeupdate',go);tx[m.userData.f]=t;if(m.material.map!==t){m.material.map=t;m.material.needsUpdate=true}})};
+if(!still)ms.forEach(m=>{m.userData.film=LOOP.includes(TOP[m.userData.f][1])});
+let check=0;const reel=()=>{const half=Math.atan(Math.tan(cam.fov*Math.PI/360)*cam.aspect);for(const m of ms){const u=m.userData;if(!u.film)continue;
+  const p=u.a+wall.rotation.y,x=R*Math.sin(p),z=R*Math.cos(p)+cam.position.z,near=Math.atan2(Math.abs(x),z)-u.w/2/Math.max(3,z)<half,on=seen&&!document.hidden&&(sel?m===sel:near);
+  if(on){if(!u.v)clip(m);if(u.v.paused)u.v.play().catch(()=>{})}else if(u.v&&!u.v.paused)u.v.pause()}};
+document.addEventListener('visibilitychange',()=>setTimeout(reel));
 let lim=.26,rot=0,v=0,sel=null,tr=0,back=3,cy=0,down=null,moved=0,seen=true,W0=1,H0=1,mx=0,spin=calm?0:.9;
 const size=()=>{W0=cv.clientWidth;H0=cv.clientHeight;R3.setSize(W0,H0,false);cam.aspect=W0/H0;cam.updateProjectionMatrix();back=W0<H0?4.8:5;lim=W0<H0?1.15:.62};
 addEventListener('resize',size);size();
@@ -480,7 +489,7 @@ let mine=null;$('off').onclick=()=>{if(mine){mine.userData.f=mine.userData.was;m
 $('hang').onclick=()=>{const c=Object.assign(document.createElement('canvas'),{width:720,height:1008});stitch(c,24);const t=new THREE.CanvasTexture(c);t.anisotropy=8;
   if(!mine)mine=ms.find(m=>m.userData.f=='sn-1-s');if(mine.userData.f!='mine')mine.userData.was=mine.userData.f;mine.userData.f='mine';mine.material.map=t;mine.material.needsUpdate=true;
   hero.scrollIntoView();setTimeout(()=>open(mine),calm?0:700)};
-new IntersectionObserver(e=>seen=e[0].isIntersecting).observe(hero);
+new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;reel()}).observe(hero);
 let last=0;const ease=(k,dt)=>1-Math.pow(k,dt);
 const tick=t=>{requestAnimationFrame(tick);const dt=Math.min(3,(t-last)/16.7||1);last=t;if(!seen)return;
   const e=ease(calm?.01:.9,dt);
@@ -491,7 +500,7 @@ const tick=t=>{requestAnimationFrame(tick);const dt=Math.min(3,(t-last)/16.7||1)
   const tan=Math.tan(cam.fov*Math.PI/360);
   for(const m of ms){const u=m.userData,D=Math.max(u.h/(1.3*tan),u.w/(1.72*tan*cam.aspect));u.d+=((m===sel?R+back-D:0)-u.d)*e;m.position.x=Math.sin(u.a)*u.d;m.position.z=Math.cos(u.a)*u.d;
     if(m.material.map){const c=m.material.color,g=sel&&m!==sel?.25:1;c.setScalar(c.r+(g-c.r)*e)}}
-  R3.render(scene,cam)};
+  if(++check%12==1)reel();R3.render(scene,cam)};
 requestAnimationFrame(tick);
 }
 }
