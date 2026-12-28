@@ -78,32 +78,27 @@ nav a:not(:first-child){position:relative}nav a:not(:first-child)::before{conten
 #toc a{display:inline-flex;align-items:center;text-decoration:none;touch-action:pan-y;user-select:none;-webkit-user-drag:none;cursor:grab;transition:color .25s,opacity .25s}#toc a:active{cursor:grabbing}
 #toc h3 a{padding:.1em .16em;font:400 clamp(46px,min(7vw,11.5svh),100px)/1 var(--fat);letter-spacing:-.02em}
 #toc h3{margin-left:-.16em;font-size:clamp(46px,min(7vw,11.5svh),100px);line-height:1}
-#toc ul{display:flex;flex-wrap:wrap;gap:12px 34px;margin-top:10px}
-#toc li a{min-height:48px;padding:0 16px;font-weight:500;font-size:clamp(18px,1.9vw,26px);letter-spacing:-.025em;box-shadow:inset 0 0 0 1px #ffffff4d}
+#toc ul{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+#toc li a{min-height:48px;padding:0 22px;border-radius:99px;background:#ffffff14;box-shadow:inset 0 0 0 1px #ffffff1f;font-weight:500;font-size:clamp(17px,1.6vw,22px);letter-spacing:-.02em;transition:color .25s,background .25s}
 #toc.pick>div:not(.in){opacity:.38}#toc>div{transition:opacity .25s}
-/* One selection frame, like the one in design software. It travels to whatever is chosen. */
-.sel{position:absolute;left:0;top:0;pointer-events:none;border:1.5px solid var(--ye);z-index:2}
-#frame{transition:transform .38s cubic-bezier(.2,.9,.3,1.12),width .38s cubic-bezier(.2,.9,.3,1.12),height .38s cubic-bezier(.2,.9,.3,1.12)}#frame.held{transition:none}
-.sel i{position:absolute;width:10px;height:10px;margin:-5.75px;border:1.5px solid var(--ye);background:var(--ink)}
-.sel i:nth-child(3n+1){left:0}.sel i:nth-child(3n+2){left:50%}.sel i:nth-child(3n){left:100%}
-.sel i:nth-child(-n+3){top:0}.sel i:nth-child(n+4):nth-child(-n+6){top:50%}.sel i:nth-child(n+7){top:100%}.sel i:nth-child(5){display:none}
-.sel b{position:absolute;left:100%;top:50%;width:14px;height:1.5px;margin:-.75px 0 0 5px;background:var(--ye)}.sel b::after{content:"";position:absolute;left:100%;top:50%;width:9px;height:9px;margin-top:-5.5px;border:1.5px solid var(--ye);border-radius:50%}
+/* One yellow pill. It glides behind whatever is chosen. */
+#toc>div{position:relative;z-index:1}#toc>#frame{position:absolute;z-index:0;left:0;top:0;border-radius:99px;background:var(--ye);box-shadow:0 8px 28px #ffff002e;pointer-events:none;transition:transform .42s cubic-bezier(.2,.9,.3,1.08),width .42s cubic-bezier(.2,.9,.3,1.08),height .42s cubic-bezier(.2,.9,.3,1.08),opacity .25s}#toc>#frame.held{transition:none;z-index:2}#toc>div:has(a.held){z-index:3}
+#toc.pick>#frame{opacity:0}#toc h3 a.now{color:var(--ye)}#toc li a.now{color:var(--ink);background:#0000;box-shadow:none}
 #stage{display:grid;gap:26px}
 #spot{height:min(54svh,480px);display:grid;place-items:center;perspective:1100px}
 #obj{position:relative;cursor:grab;touch-action:pan-y;user-select:none;transition:width .45s cubic-bezier(.2,.9,.3,1.05),height .45s cubic-bezier(.2,.9,.3,1.05),transform .35s}#obj.held{cursor:grabbing;transition:width .45s,height .45s}
-#obj .sel{inset:0}#obj :is(img,video){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s;pointer-events:none}#obj .show{opacity:1}
+#obj{border-radius:16px;overflow:hidden}#obj :is(img,video){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s;pointer-events:none}#obj .show{opacity:1}
 #say{display:flex;gap:12px 20px;align-items:center;justify-content:space-between;min-height:52px}#say p{line-height:1.3;font-size:17px}#say p strong{display:block;font-size:20px;letter-spacing:-.02em}
-.tag{grid-column:1/-1;justify-self:start;position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1.5px solid;text-decoration:none;font-weight:700}
-.tag::before,.tag::after{content:"";position:absolute;inset:-5px auto -5px -5px;width:8px;background:linear-gradient(currentColor 0 0) 0 0/8px 8px,linear-gradient(currentColor 0 0) 0 100%/8px 8px;background-repeat:no-repeat}.tag::after{inset:-5px -5px -5px auto}
-@media(max-width:820px){#contents{grid-template-columns:minmax(0,1fr);gap:20px}#stage{order:0;gap:10px}#toc{order:1;gap:12px}#spot{height:28svh}#toc ul{gap:8px;margin-top:4px}#toc li a{padding:0 8px;font-size:16px;min-height:44px}.sel b{display:none}#say p strong{font-size:18px}#say p{font-size:15px}}
+.tag{grid-column:1/-1;justify-self:start;display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:99px;background:color-mix(in srgb,currentColor 9%,#0000);box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 22%,#0000);text-decoration:none;font-weight:600;transition:background .25s,transform .3s cubic-bezier(.2,.9,.3,1.4)}.tag:hover{background:color-mix(in srgb,currentColor 18%,#0000)}.tag:active{transform:scale(.96)}
+@media(max-width:820px){#contents{grid-template-columns:minmax(0,1fr);gap:20px}#stage{order:0;gap:10px}#toc{order:1;gap:12px}#spot{height:28svh}#toc ul{gap:6px;margin-top:6px}#toc li a{padding:0 11px;font-size:16px;min-height:44px}#say p strong{font-size:18px}#say p{font-size:15px}}
 </style>
 <section id="contents" aria-labelledby="toch"><h2 class="big" id="toch">Table of contents</h2>
 <div id="toc">
 <div><h3><a href="#kelarai">Design</a></h3><ul><li><a href="#kelarai">Kelarai</a></li><li><a href="#bcoffee">B Coffee</a></li><li><a href="#snickers">Snickers</a></li><li><a href="#chowkit">Chow Kit</a></li></ul></div>
 <div><h3><a href="#sonic">Motion</a></h3><ul><li><a href="#sonic">SonicBlend</a></li><li><a href="#motion">In motion</a></li></ul></div>
 <div><h3><a href="#proton">Editing</a></h3><ul><li><a href="#proton">Proton</a></li><li><a href="#prudential">Prudential</a></li><li><a href="#kfc">KFC</a></li><li><a href="#hausboom">Hausboom</a></li></ul></div>
-<div class="sel" id="frame" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b></b></div></div>
-<div id="stage"><div id="spot"><div id="obj" aria-hidden="true"><div class="sel"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+<div id="frame" aria-hidden="true"></div></div>
+<div id="stage"><div id="spot"><div id="obj" aria-hidden="true"></div></div>
 <div id="say"><p id="sayt"></p><a class="btn" id="open" href="#kelarai"><span id="opent">Open</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a></div></div></section>
 
 <style>
@@ -522,7 +517,7 @@ const size=()=>{const a=shown&&C[shown][2]||1.5,h=Math.min(spot.clientHeight-12,
 const media=k=>{const[,p,,v]=C[k];if(!made[k]){const e=document.createElement(v&&!calm?'video':'img');if(e.tagName=='VIDEO'){e.muted=e.loop=e.playsInline=true;e.preload='none';e.poster=`img/${p}.jpg`;e.src=`vid/${v}-loop.mp4`}else{e.onload=()=>{C[k][2]=e.naturalWidth/e.naturalHeight;size()};e.src=`img/${p}.jpg`;e.alt=''}obj.prepend(e);made[k]=e}
  shown=k;for(const j in made){const e=made[j];e.classList.toggle('show',j==k);if(e.play)j==k&&seen?e.play().catch(()=>{}):e.pause()}size()};
 const words=(t,s)=>{$('sayt').innerHTML=`<strong>${t}</strong>${s}`};
-const pick=a=>{if(a==cur)return;cur=a;clearInterval(tick);const li=a.closest('li'),box=a.closest('#toc>div'),t=a.textContent;
+const pick=a=>{if(a==cur)return;cur&&cur.classList.remove('now');cur=a;a.classList.add('now');clearInterval(tick);const li=a.closest('li'),box=a.closest('#toc>div'),t=a.textContent;
  toc.classList.toggle('pick',!li);[...toc.children].forEach(d=>d.classList.toggle('in',d==box||d==fr));place();
  $('open').hash=a.hash;$('opent').textContent='Open '+t;
  if(li){media(key(a));words(t,C[key(a)][0])}
