@@ -735,14 +735,14 @@ const wau=(c,x,y,s,a)=>{const D=(e,f)=>{const k=1+e;c.fillStyle=c.strokeStyle=f;
  c.lineWidth=2.6*s+e*8*s;c.beginPath();c.moveTo(0,-19*s-e*3*s);c.lineTo(0,18*s);c.stroke();c.lineWidth=1*s+e*6*s;c.beginPath();c.moveTo(-9*s,-20*s);c.quadraticCurveTo(0,-25*s,9*s,-20*s);c.stroke()};
  c.save();c.translate(x,y);c.rotate(a);D(.42,g(1));D(0,g(.02));c.fillStyle=g(1);for(const i of[-1,1]){for(const[q,w]of[[4.2,-6.5],[8.2,-9.6],[8.2,-5],[12.2,-8.4],[16.6,-10.4],[6.8,20],[3,21.2],[9.4,17]]){c.beginPath();c.arc(i*q*s,w*s,1.15*s,0,7);c.fill()}}c.restore()};
 const boat=(c,x,y,s)=>{poly(c,[[x-22*s,y-5*s],[x-16*s,y+2*s],[x+15*s,y+2*s],[x+24*s,y-7*s],[x+13*s,y-3*s],[x-14*s,y-3*s]],g(.05));ln(c,x-17*s,y-1.5*s,x+17*s,y-1.5*s,g(.9),max(.8,.8*s));c.fillStyle=g(.16);c.beginPath();c.ellipse(x-1*s,y-4*s,10*s,8*s,0,PI,0);c.fill();for(let i=-3;i<4;i++)ln(c,x+i*2.8*s-s,y-4*s,x+i*2.2*s-s,y-11*s+abs(i)*s,g(.78),.7);rect(c,x+13*s,y-13*s,2.4*s,9*s,g(.08));poly(c,[[x+9.6*s,y-12.4*s],[x+14.2*s,y-17*s],[x+18.8*s,y-12.4*s]],g(.04));ln(c,x+15*s,y-10*s,x+23*s,y+3*s,g(.05),1)};
-const make=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w)return;S=w<700?1.6:w<1300?2.2:2.6;const a=round(w/S),b=round(h/S);if(a==W&&b==H)return;W=a;H=b;cv.width=W;cv.height=H;{const m=W<300;cv.sun={x:m?.4:.78,y:m?.42:.42,r:H*(m?.13:.21)/W}}[bg,wk,fg]=[mk(),mk(),mk()];[bg,wk,fg].forEach(k=>{k.width=W;k.height=H});c=wk.getContext('2d',{willReadFrequently:true});kx=W*mx;ky=H*my;
- const q=bg.getContext('2d'),hz=H*.7,m=W<300,cx=W*(m?.7:.6);q.fillStyle='#fff';q.fillRect(0,0,W,H);
+const make=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w)return;S=w<700?1.6:w<1300?2.2:2.6;const a=round(w/S),b=round(h/S);if(a==W&&b==H)return;W=a;H=b;cv.width=W;cv.height=H;{const m=W<H*2.15;cv.sun={x:m?.4:.78,y:m?.42:.42,r:H*(m?.13:.21)/W}}[bg,wk,fg]=[mk(),mk(),mk()];[bg,wk,fg].forEach(k=>{k.width=W;k.height=H});c=wk.getContext('2d',{willReadFrequently:true});kx=W*mx;ky=H*my;
+ const q=bg.getContext('2d'),hz=H*.7,m=W<H*2.15,cx=W*(m?.7:.6);q.fillStyle='#fff';q.fillRect(0,0,W,H);
  const R=cv.sun.r*W,sx=cv.sun.x*W,sy=cv.sun.y*H,s=q.createRadialGradient(sx+R*.2,sy,R*.1,sx,sy,R);s.addColorStop(0,g(.86));s.addColorStop(1,g(.56));q.fillStyle=s;q.beginPath();q.arc(sx,sy,R,0,7);q.fill();
  ridge(q,hz-H*.06,H*.15,1.1,.62,.99,H*.02);ridge(q,hz,H*.13,3.4,.46,.97,H*.02);
  const ht=H*(m?.53:.66);trees(q,cx-ht*1.05,hz,ht*.5,ht*.1,4);trees(q,cx+ht*.55,hz,ht*.55,ht*.1,9);masjid(q,cx,hz,ht);trees(q,cx-ht*.62,hz+1,ht*.2,ht*.07,2);trees(q,cx+ht*.42,hz+1,ht*.2,ht*.07,6);
  ridge(q,hz+H*.045,H*.03,6.2,.16,.6,H*.03);
  rect(q,0,hz+1,W,H,g(1));for(let y=hz+2,i=0;y<H;y+=2+i*.12,i++)for(let x=rnd(i)*9;x<W;x+=6+rnd(x+i)*20)rect(q,x,y,3+rnd(x*3+i)*13,1,g(.45+.3*rnd(i+x)))};
-const frame=t=>{if(!W)return;const m=W<300,hz=H*.7,cx=W*(m?.7:.6);c.drawImage(bg,0,0);
+const frame=t=>{if(!W)return;const m=W<H*2.15,hz=H*.7,cx=W*(m?.7:.6);c.drawImage(bg,0,0);
  for(let y=hz+2,i=0;y<H;y+=2,i++){const d=(y-hz)/(H-hz);c.globalAlpha=.55*(1-d);c.drawImage(bg,cx-H*.36,round(hz-(y-hz)*1.9),H*.72,1,cx-H*.36+sin(t*1.6+i*.9)*(1+d*4),y,H*.72,1)}c.globalAlpha=1;for(let i=0;i<26;i++){const y=hz+3+rnd(i)*(H*.26),x=(rnd(i+7)*W+t*(3+rnd(i)*4))%W;rect(c,x,y,8+rnd(i+3)*20,1,g(1))}
  [[.36,.2],[.4,.17],[.44,.23]].forEach(([x,y],i)=>{const X=(x*W+t*3+i*4)%W,Y=H*y,f=sin(t*5+i)*1.6;ln(c,X-4,Y-f,X,Y,g(.1));ln(c,X,Y,X+4,Y-f,g(.1))});
  boat(c,(W*(m?.66:.56)+sin(t*.12)*W*.05),hz+H*.13+sin(t*1.1)*.8,H*.0068);
