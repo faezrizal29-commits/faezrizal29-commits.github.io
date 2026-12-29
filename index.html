@@ -640,7 +640,13 @@ K.push({offset:0,transform:'none'});hop(.04,.4,0,-150,105);hop(.44,.86,-150,0,12
 const press=(e,t,to)=>e.animate([{transform:'none',offset:0},{transform:'none',offset:t-.02},{transform:to,offset:t+.03},{transform:'none',offset:Math.min(1,t+.14)},{transform:'none',offset:1}],{duration:T,easing:'linear'});
 on=[ball.animate(K,{duration:T}),press(lt,.39,'translateY(12px)'),press(rt,.85,'scale(1.05,.92)')]})}
 // "Hire me" opens a new Gmail message (mailto links are blocked on this host) and also copies the address, for people who use another mail app
-{const b=document.getElementById('mail'),m=b.querySelector('span');b.addEventListener('click',()=>{try{navigator.clipboard.writeText('faezrizal29@gmail.com').then(()=>{m.textContent='Gmail address copied';setTimeout(()=>m.textContent='Hire me on Gmail',5000)}).catch(()=>{})}catch{}})}
+{const b=document.getElementById('mail'),m=b.querySelector('span');
+// On a phone the button opens a new message in the Gmail app. Inside a framed preview apps can't be opened, so the web link stays
+const web=b.href,su=encodeURIComponent('I want to hire you, Faez'),ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1),app=self!==top?'':ios?'googlegmail:///co?subject='+su:/Android/.test(ua)?'intent:?subject='+su+'#Intent;scheme=mailto;package=com.google.android.gm;end':'';
+if(app){b.href=app;b.removeAttribute('target');let left=false;document.addEventListener('visibilitychange',()=>{if(document.hidden)left=true});
+ // no Gmail app: the next tap uses Gmail on the web
+ b.addEventListener('click',()=>{left=false;setTimeout(()=>{if(!left){b.href=web;b.target='_blank'}},6000)})}
+b.addEventListener('click',()=>{try{navigator.clipboard.writeText('faezrizal29@gmail.com').then(()=>{m.textContent='Address copied, paste in To';setTimeout(()=>m.textContent='Hire me on Gmail',5000)}).catch(()=>{})}catch{}})}
 // Table of contents
 // A working transform box, as in Illustrator. Let go and it springs back.
 const tf=(el,start,tap)=>{if(el.closest('#toc')){el.addEventListener('click',e=>tap&&tap(e));el.addEventListener('dragstart',e=>e.preventDefault());return}const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;el.classList.add('tf');
