@@ -49,7 +49,7 @@ nav.on{transform:translateY(10px)}nav.on::before{opacity:1}
 @media(max-width:680px){nav::before{inset:0 8px}nav.on{padding-inline:26px}}
 @media(prefers-reduced-transparency:reduce){nav::before{background:var(--ns,#fff)}}
 nav.ink{color:var(--ink)}
-nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}nav a:first-child{margin-right:auto}nav svg{height:28px;fill:var(--ye);transition:fill .25s}nav.ink svg{fill:var(--ink)}
+nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}nav a:first-child{margin-right:auto}nav svg{height:28px;fill:var(--ye);transition:fill .25s}nav.ink svg{fill:var(--ink)}nav svg{overflow:visible}nav svg>*{transform-box:view-box;transform-origin:110px 273px}
 nav a:not(:first-child){position:relative}nav a:not(:first-child)::before{content:"";position:absolute;z-index:-1;inset:4px clamp(-14px,-1.2vw,-6px);border-radius:99px;background:currentColor;opacity:0;transform:scale(.8);transition:opacity .2s,transform .3s cubic-bezier(.2,.9,.3,1.3)}nav a:not(:first-child):is(:hover,:active)::before{opacity:.14;transform:none}
 #hero{position:relative;height:100svh;min-height:560px;padding:0;overflow:hidden;color:#fff;background:var(--D)}
 #wall{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}#wall.drag{cursor:grabbing}
@@ -63,7 +63,7 @@ nav a:not(:first-child){position:relative}nav a:not(:first-child)::before{conten
 #cap p{flex:1 1 100%;font-weight:700;font-size:20px;line-height:1.2}
 @media(min-width:700px){#cap p{flex:1}}
 </style>
-<nav id="nav" aria-label="Main"><a href="#top" aria-label="Faez, back to top"><svg viewBox="0 0 222 275" aria-hidden="true"><path d="M8 55h78q6 0 6 6v98q0 8-8 8H12q-12 0-12-12V63q0-8 8-8zM105 55h78q12 0 12 12v194q0 12-12 12H0v-80q0-11 11-11h173v-14h-79z"/><circle cx="196" cy="30" r="26"/></svg></a><a href="#contents">Work</a><a href="#path">About</a><a href="#hello">Contact</a></nav>
+<nav id="nav" aria-label="Main"><a href="#top" aria-label="Faez, back to top"><svg viewBox="0 0 222 275" aria-hidden="true"><path d="M8 55h78q6 0 6 6v98q0 8-8 8H12q-12 0-12-12V63q0-8 8-8z"/><path d="M105 55h78q12 0 12 12v194q0 12-12 12H0v-80q0-11 11-11h173v-14h-79z"/><circle cx="196" cy="30" r="26"/></svg></a><a href="#contents">Work</a><a href="#path">About</a><a href="#hello">Contact</a></nav>
 <div id="door"><span id="top"></span><div id="front"><div id="ope"><p class="top"><b>Shah Alam, Selangor</b><span>Graphic designer, motion designer and editor</span></p><p class="nm">Faez</p><div class="fan"><a href="#kelarai" aria-label="Kelarai"><img src="img/logo-kelarai.jpg" alt="Kelarai logo"></a><a href="#bcoffee" aria-label="B Coffee"><img src="img/logo-bcoffee.jpg" alt="B Coffee logo"></a><a href="#snickers" aria-label="Snickers"><img src="img/logo-snickers.jpg" alt="Snickers logo"></a><a href="#proton" aria-label="Proton"><img src="img/logo-proton.jpg" alt="Proton logo"></a><a href="#prudential" aria-label="Prudential"><img src="img/logo-prudential.jpg" alt="Prudential logo"></a><a href="#kfc" aria-label="KFC"><img src="img/logo-kfc.jpg" alt="KFC logo"></a></div><p class="nm two">Design, motion, editing</p></div>
 <div id="wheel"><div class="info"><span id="num"></span><b id="kind"></b><span id="what"></span></div><div class="lens"><div id="names"></div></div><div id="shot"></div></div>
 <canvas class="kampung" role="img" aria-label="A dotted picture of Kuala Lumpur: the Petronas Twin Towers, KL Tower, old shophouses, a city train, motorcycles riding past and a student carrying a laptop to the coffee shop, with a wau bulan flying above"></canvas><p class="hint"><span class="dots" aria-hidden="true"></span>Scroll to come in</p></div>
@@ -655,6 +655,13 @@ const tick=t=>{requestAnimationFrame(tick);const dt=Math.min(3,(t-last)/16.7||1)
 requestAnimationFrame(tick);
 }
 }
+// Logo: tap it and the ball hops across the blocks and back
+{const L=document.querySelector('#nav a'),[lt,rt,ball]=L.querySelector('svg').children;let on=[];
+L.addEventListener('click',()=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;on.forEach(a=>a.cancel());
+const T=1050,K=[],hop=(a,b,x0,x1,h)=>{for(let i=0;i<=10;i++){const k=i/10,q=k<.12?1-.16*(1-k/.12):k>.92?1-.16*(k-.92)/.08:1+.1*Math.sin(k*Math.PI*2)**2;K.push({offset:a+(b-a)*k,transform:`translate(${x0+(x1-x0)*k}px,${-h*4*k*(1-k)}px) translate(${196}px,56px) scale(${2-q},${q}) translate(-196px,-56px)`})}};
+K.push({offset:0,transform:'none'});hop(.04,.4,0,-150,105);hop(.44,.86,-150,0,122);K.push({offset:.93,transform:'translate(0,-16px)'},{offset:1,transform:'none'});
+const press=(e,t,to)=>e.animate([{transform:'none',offset:0},{transform:'none',offset:t-.02},{transform:to,offset:t+.03},{transform:'none',offset:Math.min(1,t+.14)},{transform:'none',offset:1}],{duration:T,easing:'linear'});
+on=[ball.animate(K,{duration:T}),press(lt,.39,'translateY(12px)'),press(rt,.85,'scale(1.05,.92)')]})}
 // "Hire me" opens a new Gmail message (mailto links are blocked on this host) and also copies the address, for people who use another mail app
 {const b=document.getElementById('mail'),m=b.querySelector('span');b.addEventListener('click',()=>{try{navigator.clipboard.writeText('faezrizal29@gmail.com').then(()=>{m.textContent='Email address copied';setTimeout(()=>m.textContent='Hire me',5000)}).catch(()=>{})}catch{}})}
 // Table of contents
