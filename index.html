@@ -64,7 +64,7 @@ nav a:not(:first-child){position:relative}nav a:not(:first-child)::before{conten
 @media(min-width:700px){#cap p{flex:1}}
 </style>
 <nav id="nav" aria-label="Main"><a href="#top" aria-label="Faez, back to top"><svg viewBox="0 0 222 275" aria-hidden="true"><path d="M8 55h78q6 0 6 6v98q0 8-8 8H12q-12 0-12-12V63q0-8 8-8zM105 55h78q12 0 12 12v194q0 12-12 12H0v-80q0-11 11-11h173v-14h-79z"/><circle cx="196" cy="30" r="26"/></svg></a><a href="#contents">Work</a><a href="#weave">Weave</a><a href="#path">About</a><a href="#hello">Contact</a></nav>
-<div id="door"><span id="top"></span><div id="front"><div id="ope"><p class="top"><b>Shah Alam, Selangor</b><span>Graphic designer, motion designer and editor</span></p><p class="nm">Faez</p><div class="fan"><a href="#kelarai" aria-label="Kelarai"><img src="img/fan-kelarai.jpg" alt=""></a><a href="#bcoffee" aria-label="B Coffee"><img src="img/fan-bcoffee.jpg" alt=""></a><a href="#snickers" aria-label="Snickers"><img src="img/fan-snickers.jpg" alt=""></a><a href="#sonic" aria-label="SonicBlend"><img src="img/fan-sonic.jpg" alt=""></a><a href="#proton" aria-label="Proton"><img src="img/fan-proton.jpg" alt=""></a></div><p class="nm two">Design, motion, editing</p></div>
+<div id="door"><span id="top"></span><div id="front"><div id="ope"><p class="top"><b>Shah Alam, Selangor</b><span>Graphic designer, motion designer and editor</span></p><p class="nm">Faez</p><div class="fan"><a href="#kelarai" aria-label="Kelarai"><img src="img/logo-kelarai.jpg" alt="Kelarai logo"></a><a href="#bcoffee" aria-label="B Coffee"><img src="img/logo-bcoffee.jpg" alt="B Coffee logo"></a><a href="#snickers" aria-label="Snickers"><img src="img/logo-snickers.jpg" alt="Snickers logo"></a><a href="#proton" aria-label="Proton"><img src="img/logo-proton.jpg" alt="Proton logo"></a><a href="#prudential" aria-label="Prudential"><img src="img/logo-prudential.jpg" alt="Prudential logo"></a><a href="#kfc" aria-label="KFC"><img src="img/logo-kfc.jpg" alt="KFC logo"></a></div><p class="nm two">Design, motion, editing</p></div>
 <div id="wheel"><div class="info"><span id="num"></span><b id="kind"></b><span id="what"></span></div><div class="lens"><div id="names"></div></div><div id="shot"></div></div>
 <canvas class="kampung" role="img" aria-label="A one-ink picture of a kampung house and palms by the river, with the Blue Mosque of Shah Alam behind and a wau bulan flying above"></canvas><p class="hint"><span class="dots" aria-hidden="true"></span>Scroll to come in</p></div>
 <section id="hero">
@@ -393,6 +393,12 @@ section{padding-block:clamp(84px,12vw,168px)}
 #shot{container-type:size}#shot a{inset:0;margin:auto;width:min(100cqw,100cqh*var(--a,1.7778));height:min(100cqh,100cqw/var(--a,1.7778));background:none;border-radius:clamp(12px,1.3vw,18px)}#shot :is(img,video){object-fit:cover}
 @media(max-width:820px){.fan{gap:1.5vw}.fan a{--s:min(17.4vw,16svh);margin:0;border-radius:13px}}
 </style>
+<style>
+/* Opening cards carry the brands */
+.fan{gap:clamp(8px,1vw,16px)}.fan a{--s:clamp(96px,min(13.4vw,22svh),200px);height:auto;aspect-ratio:4/3;background:#fff;border-radius:clamp(14px,1.5vw,22px)}.fan a:nth-child(5){--y:4px}.fan a:nth-child(6){--r:3;--y:-3px;transition-delay:0s,.35s,.35s}.fan img{object-fit:contain}
+@media(max-width:820px){.fan{display:grid;grid-template-columns:repeat(3,auto);justify-content:center;gap:2.4vw 2.6vw;margin-top:1.6svh}.fan a{--s:min(27.5vw,13.4svh);border-radius:14px}.fan a:nth-child(n){--y:0px}#ope{top:10.2svh}#ope .nm:not(.two){margin-top:1.2svh;font-size:min(27vw,12.4svh)}#ope .nm.two{margin-top:1.6svh;font-size:min(9.6vw,5.4svh)}}
+</style>
+
 
 
 
