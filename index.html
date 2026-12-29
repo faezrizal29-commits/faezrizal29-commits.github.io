@@ -655,8 +655,8 @@ const tick=t=>{requestAnimationFrame(tick);const dt=Math.min(3,(t-last)/16.7||1)
 requestAnimationFrame(tick);
 }
 }
-// "Email me" opens a new Gmail message (mailto links are blocked on this host) and also copies the address, for people who use another mail app
-{const b=document.getElementById('mail'),m=b.querySelector('span');b.addEventListener('click',()=>{try{navigator.clipboard.writeText('faezrizal29@gmail.com').then(()=>{m.textContent='Email address copied';setTimeout(()=>m.textContent='Email me',5000)}).catch(()=>{})}catch{}})}
+// "Hire me" opens a new Gmail message (mailto links are blocked on this host) and also copies the address, for people who use another mail app
+{const b=document.getElementById('mail'),m=b.querySelector('span');b.addEventListener('click',()=>{try{navigator.clipboard.writeText('faezrizal29@gmail.com').then(()=>{m.textContent='Email address copied';setTimeout(()=>m.textContent='Hire me',5000)}).catch(()=>{})}catch{}})}
 // Table of contents
 // A working transform box, as in Illustrator. Let go and it springs back.
 const tf=(el,start,tap)=>{if(el.closest('#toc')){el.addEventListener('click',e=>tap&&tap(e));el.addEventListener('dragstart',e=>e.preventDefault());return}const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;el.classList.add('tf');
