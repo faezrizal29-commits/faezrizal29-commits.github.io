@@ -642,7 +642,7 @@ on=[ball.animate(K,{duration:T}),press(lt,.39,'translateY(12px)'),press(rt,.85,'
 // "Hire me" opens a new Gmail message (mailto links are blocked on this host) and also copies the address, for people who use another mail app
 {const b=document.getElementById('mail'),m=b.querySelector('span');
 // On a phone the button opens a new message in the Gmail app. Inside a framed preview apps can't be opened, so the web link stays
-const web=b.href,ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1),app=self!==top?'':ios?'googlegmail:///co?to=faezrizal29@gmail.com':/Android/.test(ua)?'intent:faezrizal29@gmail.com#Intent;scheme=mailto;package=com.google.android.gm;end':'';
+const web=b.href,ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1),app=self!==top?'':ios?'googlegmail:///co?to=faezrizal29%40gmail.com&subject=&body=':/Android/.test(ua)?'intent:faezrizal29@gmail.com#Intent;scheme=mailto;package=com.google.android.gm;end':'';
 if(app){b.href=app;b.removeAttribute('target');let left=false;document.addEventListener('visibilitychange',()=>{if(document.hidden)left=true});
  // no Gmail app: the next tap uses Gmail on the web
  b.addEventListener('click',()=>{left=false;setTimeout(()=>{if(!left){b.href=web;b.target='_blank'}},6000)})}
